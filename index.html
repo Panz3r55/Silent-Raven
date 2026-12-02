@@ -48,20 +48,34 @@
     <div class="flash" aria-hidden="true"></div>
   </header>
 
-  <!-- who's behind it: Burke's words, set loud and quiet like a type poster -->
-  <section class="sec next" id="about" aria-label="About">
-    <div class="wrap">
-      <p class="loud">
-        <span class="t-l rv">Former creative agency owner,</span>
-        <span class="t-l rv" style="--i:1">professional photographer,</span>
-        <span class="t-l rv" style="--i:2">and computer science grad</span>
-        <span class="t-s q rv" style="--i:3">who went solo to do what he loves:</span>
-        <span class="t-xl rv" style="--i:4">create.</span>
-        <span class="t-m rv" style="--i:5"><span class="q">From</span> web design, development, and UX <span class="q">to</span> AI, branding, and photography.</span>
-        <span class="t-m q rv" style="--i:6">A little nerdy,</span>
-        <span class="t-l rv" style="--i:7">a lot creative,</span>
-        <span class="t-m rv" style="--i:8"><span class="q">and always up for</span> making something cool.</span>
-      </p>
+  <!-- who's behind it: Burke's words, told like a short film as you scroll.
+       Each line has data-in / data-out: where in the scroll (0 to 1) it arrives and leaves.
+       Without the scroll effect (reduced motion), the same lines sit as a still type poster. -->
+  <section class="sec next story" id="about" aria-label="About">
+    <div class="stage">
+      <div class="wrap loud">
+        <p class="g g-roles">
+          <span class="t-l beat rv" data-in=".02" data-out=".30" data-fx="up">Former creative agency owner,</span>
+          <span class="t-l beat rv" data-in=".08" data-out=".30" data-fx="left" style="--i:1">professional photographer,</span>
+          <span class="t-l beat rv" data-in=".14" data-out=".30" data-fx="right" style="--i:2">and computer science grad</span>
+          <span class="t-s q beat rv" data-in=".21" data-out=".30" data-fx="wipe" style="--i:3">who went solo to do what he loves:</span>
+        </p>
+        <p class="g g-create">
+          <span class="t-xl beat rv" data-in=".32" data-out=".54" data-fx="zoom" style="--i:4">create.</span>
+        </p>
+        <p class="g g-what">
+          <span class="t-m q beat rv" data-in=".56" data-out=".76" data-fx="up" style="--i:5">From</span>
+          <span class="t-l beat rv" data-in=".59" data-out=".76" data-fx="wipe" style="--i:5">web design, development, and UX</span>
+          <span class="t-m q beat rv" data-in=".64" data-out=".76" data-fx="up" style="--i:5">to</span>
+          <span class="t-l beat rv" data-in=".67" data-out=".76" data-fx="wipe" style="--i:5">AI, branding, and photography.</span>
+        </p>
+        <p class="g g-end">
+          <span class="t-m q beat rv" data-in=".78" data-fx="up" style="--i:6">A little nerdy,</span>
+          <span class="t-l beat rv" data-in=".83" data-fx="zoom" style="--i:7">a lot creative,</span>
+          <span class="t-m beat rv" data-in=".89" data-fx="up" style="--i:8"><span class="q">and always up for</span> making something cool.</span>
+        </p>
+      </div>
+      <div class="scrub" aria-hidden="true"><i></i></div>
     </div>
   </section>
 
@@ -108,6 +122,46 @@
   addEventListener('resize', fitMark, { passive: true });
   if (document.fonts) document.fonts.ready.then(fitMark);
   addEventListener('load', fitMark);
+
+  /* the about story: the section is pinned while you scroll, and the scroll position
+     plays the lines like a film. Scrolling back up plays it in reverse. */
+  const story = $('.story');
+  if (story && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    story.classList.add('is-scrub');
+    const beats = $$('.beat', story).map(el => {
+      el.classList.toggle('rv', false);
+      return { el, a: +el.dataset.in, b: el.dataset.out ? +el.dataset.out : 2, fx: el.dataset.fx };
+    });
+    const bar = $('.scrub i', story);
+    const clamp = v => Math.max(0, Math.min(1, v));
+    const ease = t => 1 - Math.pow(1 - t, 3);
+    const FADE = 0.035;
+    let ticking = false;
+    const render = () => {
+      ticking = false;
+      const r = story.getBoundingClientRect();
+      const p = clamp(-r.top / (r.height - innerHeight));
+      bar.style.transform = `scaleX(${p})`;
+      beats.forEach(({ el, a, b, fx }) => {
+        const tin = ease(clamp((p - a) / FADE));      // 0 before it arrives, 1 once it is in
+        const tout = ease(clamp((p - b) / FADE));     // 0 until it starts to leave, 1 once gone
+        const k = 1 - tin;                            // how far it still has to travel in
+        let tf = '', clip = 'none';
+        if (fx === 'up') tf = `translateY(${k * 0.6 - tout * 0.4}em)`;
+        else if (fx === 'left') tf = `translateX(${-k * 1.2}em) translateY(${-tout * 0.4}em)`;
+        else if (fx === 'right') tf = `translateX(${k * 1.2}em) translateY(${-tout * 0.4}em)`;
+        else if (fx === 'zoom') tf = `scale(${0.55 + tin * 0.45 + tout * 0.9})`;
+        else if (fx === 'wipe') { clip = `inset(0 ${(1 - tin) * 100}% 0 0)`; tf = `translateY(${-tout * 0.4}em)`; }
+        el.style.transform = tf;
+        el.style.clipPath = clip;
+        el.style.opacity = (fx === 'wipe' ? 1 : tin) * (1 - tout);
+      });
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(render); } };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll, { passive: true });
+    render();
+  }
 
   /* the hero as a viewfinder (mouse only): the cursor becomes focus brackets,
      a click takes a "shot" with a white flash, and the photo and the name

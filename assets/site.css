@@ -87,16 +87,35 @@ a:hover .arrow,button:hover .arrow{transform:translateX(5px)}
 .hero-mark{position:absolute;left:clamp(12px,2vw,32px);right:clamp(12px,2vw,32px);bottom:clamp(14px,2.4vw,36px);display:flex;flex-direction:row;justify-content:center;column-gap:.18em;color:#fff;pointer-events:none;font:400 13vw/.86 "Anton",var(--head);text-transform:uppercase;letter-spacing:-.005em;white-space:nowrap;text-shadow:0 4px 40px rgba(0,0,0,.3)}
 .hero-mark span{display:block;animation:markIn 1.1s var(--spring) .25s both}
 .hero-mark span+span{animation-delay:.37s}
-/* the about section: Burke's words in the hero's Anton, sized by how loud each line should be */
+/* the about section: Burke's words in the hero's Anton, sized by how loud each line should be.
+   A still poster by default (and for reduced motion); the page script turns it into a
+   pinned, scroll-played story by adding .is-scrub */
 .next{background:var(--bg)}
-.loud{margin:0;font-family:"Anton",var(--head);font-weight:400;text-transform:uppercase;color:var(--fg);letter-spacing:-.005em}
-.loud>span{display:block}
+.loud{font-family:"Anton",var(--head);font-weight:400;text-transform:uppercase;color:var(--fg);letter-spacing:-.005em}
+.loud .g{margin:0}
+.loud .beat{display:block}
 .loud .q{color:var(--pop)}
 .loud .t-xl{font-size:clamp(110px,24vw,380px);line-height:.82;margin:.06em 0 .1em -.04em}
 .loud .t-l{font-size:clamp(38px,6.2vw,104px);line-height:1}
-.loud .t-m{font-size:clamp(26px,3.6vw,60px);line-height:1.02;margin-top:.35em}
+.loud .t-m{font-size:clamp(26px,3.6vw,60px);line-height:1.02;margin-top:.2em}
 .loud .t-s{font-size:clamp(20px,2.2vw,36px);line-height:1.1;margin-top:.8em;letter-spacing:.01em}
-.loud .t-m+.t-m,.loud .t-m+.t-l,.loud .t-l+.t-m{margin-top:.2em}
+.scrub{display:none}
+
+.story.is-scrub{height:720vh;padding:0}
+.is-scrub .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.is-scrub .loud{position:relative;height:100%;max-width:none}
+.is-scrub .g{position:absolute;left:var(--pad);right:var(--pad);top:50%;transform:translateY(-50%);text-align:center;padding-top:36px}
+.is-scrub .beat{opacity:0;will-change:transform,opacity,clip-path}
+.is-scrub .g-roles .t-l,.is-scrub .g-what .t-l{font-size:clamp(40px,6.6vw,120px);line-height:.98}
+.is-scrub .g-create .t-xl{font-size:clamp(120px,30vw,480px);margin:0;line-height:.85}
+.is-scrub .g-end .t-l{font-size:clamp(56px,11vw,190px);line-height:.95}
+.is-scrub .t-m{font-size:clamp(26px,4vw,68px)}
+.is-scrub .t-s{font-size:clamp(20px,2.6vw,42px)}
+.is-scrub .g-what .t-m{margin:.15em 0}
+.is-scrub .scrub{display:block;position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(18px,3vh,32px);height:3px;background:var(--line)}
+.is-scrub .scrub i{display:block;height:100%;background:var(--fg);transform:scaleX(0);transform-origin:left}
+@media (max-width:700px){.story.is-scrub{height:620vh}.is-scrub .g{text-align:left}}
+
 /* viewfinder cursor, shutter flash and parallax (mouse only, set up in the page script) */
 .vf,.flash{display:none}
 .hero.viewfinder{cursor:none}
