@@ -1,592 +1,179 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Silent Raven Agency | Websites, out of the fog</title>
-<meta name="description" content="Silent Raven builds websites, brands, photography, SEO and AI solutions for local businesses. AI drafts fast. People make it yours. Book a free call.">
+<title>Bryant Creative | Websites, brands, photography, SEO and AI</title>
+<meta name="description" content="Bryant Creative builds websites, brands, photography, SEO and AI solutions for local businesses. AI drafts fast. People make it yours. Book a free call.">
+<meta name="theme-color" content="#0A0A0A">
+<!-- DEPLOY STEP: if the site moves to a custom domain, update the canonical and og: URLs on every page. -->
 <link rel="canonical" href="https://silent-raven.vercel.app/">
-<meta name="theme-color" content="#0A1118">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Silent Raven Agency | Websites, out of the fog">
+<meta property="og:title" content="Bryant Creative">
 <meta property="og:description" content="Websites, brand identity, photography, SEO and AI solutions for local businesses. AI drafts fast. People make it yours.">
-<!-- DEPLOY STEP: these two URLs must match the live address. Update both if the site moves to a custom domain. -->
 <meta property="og:url" content="https://silent-raven.vercel.app/">
-<meta property="og:image" content="https://silent-raven.vercel.app/assets/hero-ending.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A1118'/%3E%3Cpath d='M23 5C14 7 9 14 9 23l-2 4 4-2c9 0 15-7 12-20z' fill='%23ECE8DD'/%3E%3Cpath d='M9.5 23.5L20 10' stroke='%238FD0F2' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0A0A'/%3E%3Cpath d='M23 5C14 7 9 14 9 23l-2 4 4-2c9 0 15-7 12-20z' fill='%23F7F7F5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600;125,800&family=Lexend:wght@800&family=Instrument+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{
-  --canvas:#0A1118;
-  --panel:#111B23;
-  --accent:#8FD0F2;
-  --accent-hover:#B6E2F9;
-  --accent-muted:rgba(143,208,242,.30);
-  --text-secondary:#A3B3B8;
-  --text-primary:#ECE8DD;
-  --line:rgba(163,179,184,.18);
-  --border:#5F747B;
-  --ease:cubic-bezier(.22,.8,.2,1);
-  --ease-soft:cubic-bezier(.4,0,.2,1);
-  --tshadow:0 1px 2px rgba(5,9,14,.95),0 3px 12px rgba(5,9,14,.78),0 10px 44px rgba(5,9,14,.8);
-  --pad:clamp(20px,5vw,72px);
-  --max:1180px;
-  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
-  --mark:"Lexend","Archivo",system-ui,sans-serif;
-  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
-  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-*,*::before,*::after{box-sizing:border-box}
-html{overflow-x:hidden;overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;overflow-x:hidden;overflow-x:clip;background:var(--canvas);color:var(--text-primary);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;animation:pageIn 1s var(--ease-soft) both}
-@keyframes pageIn{from{opacity:0}to{opacity:1}}
-h1,h2,h3,p,ol,ul{margin:0}
-ol,ul{padding:0;list-style:none}
-a{color:inherit}
-img{display:block;max-width:100%}
-button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
-.skip{position:fixed;left:16px;top:-80px;z-index:100;padding:12px 18px;border-radius:10px;background:var(--text-primary);color:var(--canvas);font-weight:500;text-decoration:none;transition:top .3s var(--ease)}
-.skip:focus{top:16px}
-
-/* ---------- the environment: one fixed fog layer behind everything ---------- */
-.env{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.env .mist{position:absolute;width:130vmax;height:84vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(83,105,114,.36),rgba(48,65,73,.17) 55%,rgba(10,17,24,0) 100%);opacity:calc(var(--fog,1)*.95);will-change:transform}
-.env .m1{left:-42vmax;top:-30vmax;animation:drift1 84s var(--ease-soft) -22s infinite alternate}
-.env .m2{right:-52vmax;top:26vh;animation:drift2 112s var(--ease-soft) -47s infinite alternate}
-.env .ember{position:absolute;left:50%;bottom:-40vh;width:120vw;height:76vh;margin-left:-60vw;border-radius:50%;background:radial-gradient(closest-side,rgba(143,208,242,.15),rgba(143,208,242,.05) 55%,rgba(143,208,242,0));opacity:var(--ember,0)}
-.env .grain,.stage .grain{position:absolute;inset:0;background-image:var(--grain);opacity:.07;pointer-events:none}
-@keyframes drift1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(16vw,9vh,0) scale(1.12)}}
-@keyframes drift2{from{transform:translate3d(0,0,0) scale(1.08)}to{transform:translate3d(-18vw,-8vh,0) scale(1)}}
-
-/* ---------- nav ---------- */
-.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px var(--pad)}
-.nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(10,17,24,.74);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);opacity:0;transition:opacity .6s var(--ease-soft)}
-.nav.solid::before{opacity:1}
-.brand{font:800 16px/1 var(--mark);letter-spacing:-.01em;text-transform:uppercase;text-decoration:none}
-.nav .brand{opacity:0;pointer-events:none;transition:opacity .6s var(--ease-soft)}
-.nav.solid .brand{opacity:1;pointer-events:auto}
-.nav-links{display:flex;align-items:baseline;gap:30px}
-.nav-links a{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--text-primary);opacity:.82;text-shadow:0 1px 10px rgba(5,9,14,.8);transition:opacity .35s var(--ease-soft)}
-.nav-links a:hover{opacity:1}
-@media (max-width:920px){.nav-links{display:none}}
-
-/* ---------- buttons ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;padding:.95em 1.55em;border:0;border-radius:999px;background:var(--accent);color:#0A1118;font:500 16px/1 var(--body);text-decoration:none;text-shadow:none;cursor:pointer;transition:background-color .35s var(--ease-soft),transform .35s var(--ease)}
-.btn:hover{background:var(--accent-hover);transform:translateY(-2px)}
-.btn:active{transform:translateY(0)}
-.btn-sm{padding:.8em 1.2em;font-size:14px}
-.link{display:inline-flex;align-items:center;gap:.55em;font:500 15px/1.2 var(--body);color:var(--text-primary);text-decoration:none;border-bottom:1px solid rgba(236,232,221,.45);padding-bottom:3px;transition:border-color .35s var(--ease-soft)}
-.link:hover{border-color:var(--text-primary)}
-.link svg{width:14px;height:14px;transition:transform .45s var(--ease)}
-.link:hover svg{transform:translateY(3px)}
-@media (pointer:coarse){.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}.link{min-height:44px;display:inline-flex;align-items:center}}
-
-/* ---------- hero: the scroll journey ---------- */
-main{position:relative;z-index:1}
-.hero{position:relative;height:520vh}
-.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--canvas)}
-.poster{position:absolute;inset:0;background-size:cover;background-position:center}
-#heroVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s var(--ease-soft);will-change:transform;transform:translateZ(0)}
-.stage.video-ready #heroVideo{opacity:1}
-.stage.video-failed #heroVideo{display:none}
-.still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s linear}
-.scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,9,14,.6) 0%,rgba(5,9,14,.3) 36%,rgba(5,9,14,0) 60%),radial-gradient(ellipse 120% 90% at 50% 45%,rgba(5,9,14,0) 40%,rgba(5,9,14,.5) 100%),linear-gradient(180deg,rgba(5,9,14,.5) 0%,rgba(5,9,14,0) 16%)}
-.band{position:absolute;left:var(--pad);bottom:clamp(56px,10vh,112px);width:min(46vw,600px);opacity:0;pointer-events:none;text-shadow:var(--tshadow)}
-.band.live{pointer-events:auto}
-.band::before{content:"";position:absolute;inset:-36% -34% -36% -44%;z-index:-1;pointer-events:none;opacity:calc(.25 + .75*var(--k,1));background:radial-gradient(ellipse 70% 62% at 42% 50%,rgba(5,9,14,.68) 0%,rgba(5,9,14,.46) 46%,rgba(5,9,14,0) 76%)}
-.band .line,.band h1{font:800 clamp(26px,3.3vw,50px)/1.06 var(--display);font-stretch:125%;letter-spacing:-.02em;max-width:17ch}
-.ac{color:var(--accent)}
-.band .sub{margin-top:1.1em;font:400 clamp(16px,1.35vw,19px)/1.55 var(--body);color:#DDE0DC;max-width:40ch}
-.band .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:22px 28px;margin-top:1.7em}
-.band .btn{text-shadow:none}
-.w{display:inline-block}
-
-.wm{position:absolute;inset:0;pointer-events:none;opacity:0;transform:translateY(22px);transition:opacity 1.3s var(--ease-soft) .15s,transform 1.6s var(--ease) .15s}
-.stage.wm-on .wm{opacity:1;transform:none}
-.wm-fill,.wm-line{position:absolute;inset:0}
-.wm-fill{-webkit-mask:url(assets/raven-mask.png) center/cover no-repeat;mask:url(assets/raven-mask.png) center/cover no-repeat}
-.wm-t{position:absolute;left:var(--pad);right:var(--pad);top:clamp(150px,26vh,300px);font:800 var(--wm,12.2vw)/.84 var(--mark);letter-spacing:-.035em;white-space:nowrap;text-transform:uppercase}
-.wm-in{display:inline-block}
-.wm-fill .wm-t{color:var(--accent)}
-.wm-line .wm-t{color:transparent;-webkit-text-stroke:2px var(--accent)}
-.wm-w2{position:relative;display:inline-block}
-.wm-agency{position:absolute;right:.04em;top:100%;margin-top:.1em;font-size:.2em;line-height:1;letter-spacing:0;text-transform:lowercase;color:var(--accent);-webkit-text-stroke:0;text-shadow:0 1px 10px rgba(5,9,14,.6)}
-@media (max-height:700px){.wm-t{top:clamp(92px,19vh,150px)}}
-
-/* entrance 1, blur to sharp: words surface through mist */
-.fx-blur .stack{position:relative;display:block}
-.fx-blur .soft{position:absolute;inset:0;filter:blur(10px);opacity:calc((1 - var(--k,0))*.9)}
-.fx-blur .sharp{display:block;opacity:var(--k,0)}
-/* entrance 2, drift: phrases slide in from the right, with the fog */
-.fx-drift .line{max-width:none}
-.fx-drift .ph{display:block;white-space:nowrap;--kc:clamp(0,(var(--k,0) - var(--th,0))*2.4,1);opacity:var(--kc);transform:translateX(calc((1 - var(--kc))*52px))}
-/* entrance 3, halves parting, like the fog */
-.fx-part .half{display:inline-block;--kc:clamp(0,var(--k,0)*1.5,1);opacity:var(--kc)}
-.fx-part .half-l{transform:translateX(calc((1 - var(--kc))*30px))}
-.fx-part .half-r{transform:translateX(calc((1 - var(--kc))*-30px))}
-/* entrance 4, word by word rise into a staged settle */
-.fx-rise .w{--kc:clamp(0,(var(--k,0) - var(--th,0))*3,1);opacity:var(--kc);transform:translateY(calc((1 - var(--kc))*24px))}
-.fx-rise .sub{--ks:clamp(0,(var(--k,0) - .62)*4,1);opacity:var(--ks);transform:translateY(calc((1 - var(--ks))*14px))}
-.fx-rise .cta-row{--kb:clamp(0,(var(--k,0) - .76)*5,1);opacity:var(--kb);transform:translateY(calc((1 - var(--kb))*14px))}
-
-.cue{position:absolute;right:var(--pad);bottom:34px;display:flex;align-items:center;gap:14px;font:500 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--text-primary);text-shadow:0 1px 3px rgba(5,9,14,.85);opacity:0;transition:opacity .8s var(--ease-soft)}
-.cue.on{opacity:.85}
-.cue i{display:block;width:44px;height:1px;background:currentColor;transform-origin:left;animation:cue 3.2s var(--ease-soft) -1s infinite}
-@keyframes cue{0%{transform:scaleX(0);opacity:0}35%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
-@media (max-height:560px){.cue{display:none}}
-
-/* ---------- hero: the designed still version ---------- */
-.static-hero{display:none;position:relative;min-height:100vh;min-height:100svh;flex-direction:column;justify-content:flex-start;padding:118px var(--pad) 56px;overflow:hidden}
-.static-hero .sbg{position:absolute;inset:0;background:var(--canvas) url(assets/hero-mobile.jpg) center bottom/cover no-repeat}
-.static-hero .sbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,9,14,.82) 0%,rgba(5,9,14,.62) 34%,rgba(5,9,14,.12) 62%,rgba(5,9,14,0) 100%)}
-.static-hero .inner{position:relative;max-width:560px;text-shadow:var(--tshadow)}
-.s-wm{font:800 clamp(52px,18.4vw,104px)/.86 var(--mark);letter-spacing:-.035em;text-transform:uppercase;color:var(--accent);text-shadow:0 2px 26px rgba(5,9,14,.55)}
-.s-wm span{display:block}
-.s-wm .r{position:relative;display:inline-block}
-.s-wm i{display:block;margin-top:.14em;font-style:normal;font-size:.2em;line-height:1;letter-spacing:0;text-transform:lowercase;text-align:right}
-.static-hero h1{margin-top:1.1em;font:800 clamp(25px,7.2vw,40px)/1.08 var(--display);font-stretch:125%;letter-spacing:-.02em}
-.static-hero .inner p:not(.s-wm){margin-top:1em;font-size:17px;line-height:1.55;color:#DDE0DC;max-width:34ch}
-.static-hero .btn{margin-top:1.5em}
-@media (orientation:landscape){
-  .static-hero{justify-content:center;padding-top:96px}
-  .static-hero .inner{max-width:none}
-  .s-wm{font-size:clamp(40px,8.6vw,120px)}
-  .s-wm span{display:inline-block;vertical-align:top}
-  .s-wm span+span{margin-left:.24em}
-  .static-hero .sbg{background-image:url(assets/hero-ending.jpg);background-position:center}
-  .static-hero .sbg::after{background:linear-gradient(90deg,rgba(5,9,14,.8) 0%,rgba(5,9,14,.5) 40%,rgba(5,9,14,0) 66%)}
-}
-@media (orientation:landscape) and (max-height:560px){
-  .static-hero{padding-top:74px;padding-bottom:26px}
-  .s-wm{font-size:clamp(34px,7vw,64px)}
-  .static-hero h1{margin-top:.7em;font-size:clamp(20px,3.4vw,30px)}
-  .static-hero .inner p:not(.s-wm){margin-top:.6em;font-size:15px;max-width:38ch}
-  .static-hero .btn{margin-top:1.1em}
-}
-@media (max-width: 720px), (orientation: portrait) and (max-width: 1024px), (orientation: portrait) and (pointer: coarse), (orientation: landscape) and (pointer: coarse) and (max-height: 560px), (prefers-reduced-motion: reduce){
-  .hero{height:auto}
-  .stage{display:none}
-  .static-hero{display:flex}
-}
-
-/* ---------- shared section furniture ---------- */
-.sec{position:relative;padding:clamp(88px,14vh,168px) var(--pad);scroll-margin-top:56px}
-.wrap{max-width:var(--max);margin:0 auto}
-.label{font:500 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--text-secondary)}
-.h2{margin-top:.55em;font:800 clamp(31px,4.5vw,62px)/1.05 var(--display);font-stretch:125%;letter-spacing:-.02em;max-width:16ch}
-.sec .rv{opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--i,0)*100ms)}
-.sec.in .rv{opacity:1;transform:none}
-.sec.in.done .rv{transition-delay:0s}
-.horizon{position:relative;height:1px;max-width:var(--max);margin:0 auto;background:linear-gradient(90deg,rgba(163,179,184,0),var(--line) 18%,var(--line) 82%,rgba(163,179,184,0))}
-.horizon i{position:absolute;left:18%;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--accent);opacity:0;transform:translateX(0);transition:transform 2.6s var(--ease),opacity 1s var(--ease-soft)}
-.horizon i::after{content:"";position:absolute;inset:-7px;border-radius:50%;background:radial-gradient(closest-side,var(--accent-muted),rgba(143,208,242,0));opacity:.5}
-.horizon.in i{opacity:1;transform:translateX(min(42vw,480px))}
-.horizon.live i::after{animation:pulse 4.6s var(--ease-soft) -1.2s infinite}
-@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
-
-/* ---------- A. the usual story ---------- */
-.pains{margin-top:clamp(48px,8vh,88px);display:grid;gap:clamp(34px,6vh,60px)}
-.pain{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px 56px;align-items:baseline}
-.pain-q{font:600 clamp(22px,2.7vw,36px)/1.22 var(--display);font-stretch:125%;letter-spacing:-.015em}
-.pain-t{background-image:linear-gradient(var(--text-secondary),var(--text-secondary));background-repeat:no-repeat;background-position:0 56%;background-size:0% 2px;transition:background-size 1.1s var(--ease) .15s,opacity 1.1s var(--ease-soft) .5s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.pain.in .pain-t{background-size:100% 2px;opacity:.5}
-.pain-a{position:relative;padding-left:44px;font-size:clamp(17px,1.45vw,20px);line-height:1.5;opacity:0;transform:translateY(14px);transition:opacity 1s var(--ease) .95s,transform 1s var(--ease) .95s}
-.pain-a::before{content:"";position:absolute;left:0;top:.75em;width:28px;height:1px;background:var(--text-primary);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease) 1.05s}
-.pain.in .pain-a{opacity:1;transform:none}
-.pain.in .pain-a::before{transform:scaleX(1)}
-.closing{margin-top:clamp(56px,9vh,104px);font:600 clamp(20px,2.1vw,28px)/1.3 var(--display);font-stretch:125%;color:var(--text-secondary);max-width:26ch}
-@media (max-width:760px){.pain{grid-template-columns:1fr}.pain-a{padding-left:38px}}
-
-/* ---------- B. how it works ---------- */
-.how .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
-.cards{margin-top:clamp(44px,7vh,76px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.card-in{position:relative;height:100%;padding:30px 28px 34px;border:1px solid var(--line);border-radius:20px;background:rgba(17,27,35,.74);transition:transform .6s var(--ease),border-color .6s var(--ease-soft)}
-.card-in:hover{transform:translateY(-6px);border-color:rgba(163,179,184,.42)}
-.ico{position:relative;width:56px;height:56px}
-.ico svg{width:100%;height:100%;overflow:visible}
-.ico::before{content:"";position:absolute;inset:-16px;border-radius:50%;background:radial-gradient(closest-side,rgba(163,179,184,.2),rgba(163,179,184,0));opacity:.3}
-.how.live .ico::before{animation:pulse 5.4s var(--ease-soft) -2s infinite}
-.ico path,.ico circle{fill:none;stroke:var(--text-primary);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease);transition-delay:calc(var(--i,0)*100ms + 350ms)}
-.sec.in .ico path,.sec.in .ico circle{stroke-dashoffset:0}
-.card-in .label{display:block;margin-top:28px}
-.card-in h3{margin-top:.6em;font:600 23px/1.2 var(--display);font-stretch:125%;letter-spacing:-.01em}
-.card-in p{margin-top:.7em;color:var(--text-secondary);font-size:16px;line-height:1.6;max-width:34ch}
-@media (max-width:900px){.cards{grid-template-columns:1fr}}
-
-/* ---------- C. what we build ---------- */
-.svc{margin-top:clamp(40px,7vh,72px);border-top:1px solid var(--line)}
-.svc a{position:relative;display:grid;grid-template-columns:64px minmax(0,1.1fr) minmax(0,1fr) 28px;gap:12px 28px;align-items:baseline;padding:30px 4px;border-bottom:1px solid var(--line);text-decoration:none}
-.svc .num{font:500 12px/1 var(--mono);letter-spacing:.14em;color:var(--text-secondary)}
-.svc h3{font:600 clamp(22px,2.7vw,36px)/1.15 var(--display);font-stretch:125%;letter-spacing:-.015em;transition:transform .6s var(--ease)}
-.svc p{color:var(--text-secondary);font-size:16px;line-height:1.55;max-width:42ch}
-.svc-intro{margin-top:1em;color:var(--text-secondary);max-width:52ch}
-.svc-start{margin-top:36px}
-.svc .arr{width:22px;height:22px;align-self:center;opacity:0;transform:translateX(-10px);transition:opacity .5s var(--ease-soft),transform .6s var(--ease)}
-.svc a:hover h3,.svc a:focus-visible h3{transform:translateX(12px)}
-.svc a:hover .arr,.svc a:focus-visible .arr{opacity:1;transform:none}
-.svc .veil{position:absolute;left:0;right:0;top:0;bottom:0;z-index:-1;background:linear-gradient(90deg,rgba(83,105,114,.16),rgba(83,105,114,0) 70%);opacity:0;transition:opacity .6s var(--ease-soft)}
-.svc a:hover .veil,.svc a:focus-visible .veil{opacity:1}
-@media (max-width:760px){.svc a{grid-template-columns:40px minmax(0,1fr);padding:24px 2px}.svc p{grid-column:2}.svc .arr{display:none}}
-
-/* ---------- D. process, with the hold ---------- */
-.process .head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 48px;align-items:end}
-.process .intro{margin-top:1em;color:var(--text-secondary);max-width:36ch}
-.hold{position:relative;width:148px;height:148px;border:0;border-radius:50%;background:rgba(17,27,35,.8);cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;transition:transform .5s var(--ease),background-color .5s var(--ease-soft)}
-.hold:hover{transform:scale(1.03)}
-.hold.holding{transform:scale(.96)}
-.hold svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-.hold circle{fill:none;stroke-width:2}
-.hold .track{stroke:var(--border)}
-.hold .fill{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:289;stroke-dashoffset:calc(289 - 289*var(--p,0))}
-.hold::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(closest-side,var(--accent-muted),rgba(143,208,242,0));opacity:.25}
-.process.live .hold::before{animation:pulse 4.2s var(--ease-soft) -1s infinite}
-.process.cleared .hold::before{animation:none;opacity:.15}
-.hold span{position:relative;display:block;padding:0 22px;font:500 11px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;text-align:center}
-.steps{margin-top:clamp(44px,7vh,76px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
-.step{position:relative;--c:0}
-.step::after{content:"";position:absolute;inset:-12px;border-radius:22px;pointer-events:none;background:radial-gradient(closest-side,rgba(83,105,114,.56),rgba(48,65,73,.3) 62%,rgba(48,65,73,0));opacity:calc(1 - var(--c,0))}
-.step-in{padding:22px 4px 0;border-top:1px solid var(--line);opacity:calc(.2 + .8*var(--c,0));transform:translateY(calc((1 - var(--c,0))*12px))}
-.step-in .num{font:500 12px/1 var(--mono);letter-spacing:.14em;color:var(--text-secondary)}
-.step-in h3{margin-top:.9em;font:600 21px/1.2 var(--display);font-stretch:125%}
-.step-in p{margin-top:.6em;color:var(--text-secondary);font-size:15.5px;line-height:1.55}
-.step .tick{position:absolute;left:0;top:-1px;width:100%;height:1px;background:var(--text-primary);transform:scaleX(var(--c,0));transform-origin:left}
-@media (max-width:980px){.steps{grid-template-columns:1fr 1fr}.process .head{grid-template-columns:1fr}}
-@media (max-width:560px){.steps{grid-template-columns:1fr}}
-
-/* ---------- E. proof ---------- */
-.proof .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,6vw,84px);align-items:center}
-.frame{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;background:var(--panel)}
-.frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
-.proof.live .frame img{animation:breathe 24s var(--ease-soft) -6s infinite alternate}
-@keyframes breathe{from{transform:scale(1.04) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-1.5%,-1%,0)}}
-.proof .body{margin-top:1.4em;color:var(--text-secondary);max-width:44ch}
-.facts{margin-top:2em;display:grid;gap:0;border-top:1px solid var(--line)}
-.facts li{padding:16px 0;border-bottom:1px solid var(--line);font:500 13px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase}
-.proof .note{margin-top:1.6em;font-size:15px;color:var(--text-secondary)}
-@media (max-width:900px){.proof .wrap{grid-template-columns:1fr}}
-
-/* ---------- F. questions ---------- */
-.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:start}
-.qas{border-top:1px solid var(--line)}
-.qa{border-bottom:1px solid var(--line)}
-.qa button{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;padding:24px 2px;border:0;background:none;text-align:left;font:500 clamp(17px,1.5vw,20px)/1.35 var(--body);cursor:pointer}
-.qa .pm{position:relative;flex:none;width:16px;height:16px}
-.qa .pm::before,.qa .pm::after{content:"";position:absolute;left:0;top:7.5px;width:16px;height:1px;background:currentColor;transition:transform .5s var(--ease)}
-.qa .pm::after{transform:rotate(90deg)}
-.qa.open .pm::after{transform:rotate(0deg)}
-.qa-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
-.qa.open .qa-a{grid-template-rows:1fr}
-.qa-a>div{overflow:hidden;visibility:hidden;transition:visibility 0s .55s}
-.qa.open .qa-a>div{visibility:visible;transition-delay:0s}
-.qa-a p{padding:0 40px 26px 2px;color:var(--text-secondary);max-width:58ch;opacity:0;transform:translateY(-8px);transition:opacity .5s var(--ease-soft),transform .55s var(--ease)}
-.qa.open .qa-a p{opacity:1;transform:none}
-@media (max-width:900px){.faq .wrap{grid-template-columns:1fr}}
-
-/* ---------- G. contact ---------- */
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,88px);align-items:start}
-.contact .h2{font-size:clamp(38px,6vw,84px)}
-.contact .lede{margin-top:1.3em;font-size:19px;color:var(--text-secondary);max-width:30ch}
-.motes{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.motes i{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:var(--accent);opacity:0}
-.contact.live .motes i{animation:mote var(--d,18s) linear var(--dl,-4s) infinite}
-@keyframes mote{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.5}80%{opacity:.28}100%{transform:translate3d(var(--x,30px),-78vh,0);opacity:0}}
-.panel{position:relative;padding:clamp(24px,3.4vw,40px);border:1px solid var(--line);border-radius:22px;background:rgba(17,27,35,.82)}
-.field{display:block}
-.field+.field,.row+.field,.field+.row{margin-top:18px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.field span{display:block;margin-bottom:8px;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-secondary)}
-.field input,.field select,.field textarea{display:block;width:100%;padding:14px 15px;border:1px solid var(--border);border-radius:12px;background:rgba(10,17,24,.66);font-size:16px;line-height:1.3;transition:border-color .35s var(--ease-soft),background-color .35s var(--ease-soft)}
-.field input:hover,.field select:hover,.field textarea:hover{border-color:var(--text-secondary)}
-.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--text-secondary)}
-.field select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23A3B3B8' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:12px 8px;padding-right:42px}
-.field textarea{min-height:116px;resize:vertical}
-.panel .btn{margin-top:24px;width:100%;padding-top:1.1em;padding-bottom:1.1em}
-.panel .fine{margin-top:14px;font-size:14px;color:var(--text-secondary);text-align:center}
-.form-wrap{transition:opacity .6s var(--ease-soft),transform .6s var(--ease)}
-.panel.sent .form-wrap{opacity:0;transform:translateY(-10px);pointer-events:none}
-.thanks{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,3.4vw,40px);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .7s var(--ease) .3s,transform .7s var(--ease) .3s,visibility 0s .3s}
-.panel.sent .thanks{opacity:1;visibility:visible;transform:none}
-.thanks h3{font:800 clamp(28px,3vw,40px)/1.1 var(--display);font-stretch:125%}
-.thanks p{margin-top:.9em;color:var(--text-secondary);max-width:34ch}
-@media (max-width:900px){.contact .wrap{grid-template-columns:1fr}}
-@media (max-width:480px){.row{grid-template-columns:1fr}}
-
-/* ---------- H. footer ---------- */
-.foot{position:relative;z-index:1;padding:56px var(--pad) 44px;border-top:1px solid var(--line)}
-.foot .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 56px;align-items:start}
-.foot .brand{font-size:22px}
-.foot .tagline{margin-top:.8em;color:var(--text-secondary)}
-.foot .ai{font-size:15px;line-height:1.6;color:var(--text-secondary);max-width:46ch}
-.foot .copy{grid-column:1/-1;margin-top:20px;font:500 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-secondary)}
-@media (max-width:760px){.foot .wrap{grid-template-columns:1fr}}
-
-/* ---------- pause everything on a hidden tab ---------- */
-body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused!important}
-
-/* ---------- reduced motion, honored completely ---------- */
-@media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important;transition-delay:0s!important}
-  .sec .rv{opacity:1;transform:none}
-  .ico path,.ico circle{stroke-dashoffset:0}
-  .pain .pain-t{background-size:100% 2px;opacity:.5}
-  .pain .pain-a{opacity:1;transform:none}
-  .pain .pain-a::before{transform:scaleX(1)}
-  .horizon i{opacity:1;transform:translateX(min(42vw,480px))}
-  .step{--c:1}
-  .frame img{transform:scale(1.04)}
-  .cue{display:none}
-}
-</style>
-<noscript><style>.hero{height:auto}.stage{display:none}.static-hero{display:flex}.sec .rv{opacity:1;transform:none}.step{--c:1}.pain .pain-a{opacity:1;transform:none}.ico path,.ico circle{stroke-dashoffset:0}</style></noscript>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Silent Raven Agency","url":"https://silent-raven.vercel.app/","description":"Websites, brand identity, photography, SEO and AI solutions for local businesses.","hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Web Development","url":"https://silent-raven.vercel.app/services/web-development/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Brand Identity and Design","url":"https://silent-raven.vercel.app/services/brand-identity/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Photography","url":"https://silent-raven.vercel.app/services/photography/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"SEO and Optimization","url":"https://silent-raven.vercel.app/services/seo/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI Solutions","url":"https://silent-raven.vercel.app/services/ai-solutions/"}}]}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Bryant Creative","url":"https://silent-raven.vercel.app/","description":"Websites, brand identity, photography, SEO and AI solutions for local businesses.","hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Web Development","url":"https://silent-raven.vercel.app/services/web-development/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Brand Identity and Design","url":"https://silent-raven.vercel.app/services/brand-identity/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Photography","url":"https://silent-raven.vercel.app/services/photography/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"SEO and Optimization","url":"https://silent-raven.vercel.app/services/seo/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI Solutions","url":"https://silent-raven.vercel.app/services/ai-solutions/"}}]}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="env" aria-hidden="true">
-  <div class="mist m1"></div>
-  <div class="mist m2"></div>
-  <div class="ember"></div>
-  <div class="grain"></div>
-</div>
-
 <nav class="nav" aria-label="Main">
-  <a class="brand" href="#top">Silent Raven</a>
-  <div class="nav-links">
-    <a href="#how">How it works</a>
-    <a href="#work">The work</a>
-    <a href="#process">Process</a>
-    <a href="#faq">Questions</a>
+  <div class="wrap">
+    <a class="brand" href="/">Bryant Creative</a>
+    <div class="nav-links">
+      <a href="#work">The work</a>
+      <a href="#approach">Approach</a>
+      <a href="#process">Process</a>
+      <a href="#faq">Questions</a>
+    </div>
+    <a class="btn btn-sm" href="#contact">Book a free call</a>
   </div>
-  <a class="btn btn-sm" href="#contact">Book a free call</a>
 </nav>
 
 <main id="main" tabindex="-1">
 
-  <section class="hero" id="top" aria-label="Introduction">
-    <div class="stage">
-      <div class="poster" aria-hidden="true"></div>
-      <video id="heroVideo" preload="none" muted playsinline disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
-      <img class="still" alt="" aria-hidden="true">
-      <div class="scrim" aria-hidden="true"></div>
-      <div class="grain" aria-hidden="true"></div>
-
-      <div class="wm" aria-hidden="true">
-        <div class="wm-fill"><div class="wm-t"><span class="wm-in">Silent <span class="wm-w2">Raven</span></span></div></div>
-        <div class="wm-line"><div class="wm-t"><span class="wm-in">Silent <span class="wm-w2">Raven<span class="wm-agency">agency</span></span></span></div></div>
-      </div>
-      <p class="sr-only">Silent Raven Agency</p>
-
-      <div class="band fx-blur" data-a="0" data-b="0.22" data-ramp="0.05">
-        <p class="line"><span class="sr-only">Most web projects start in a fog.</span><span class="stack" aria-hidden="true"><span class="soft">Most web projects start in a fog.</span><span class="sharp">Most web projects start in a fog.</span></span></p>
-      </div>
-
-      <div class="band fx-drift" data-a="0.25" data-b="0.48" data-ramp="0.05">
-        <p class="line"><span class="sr-only">Vague quotes. Slow replies. Months of waiting.</span><span aria-hidden="true"><span class="ph" style="--th:0">Vague quotes.</span><span class="ph" style="--th:.24">Slow replies.</span><span class="ph" style="--th:.48">Months of waiting.</span></span></p>
-      </div>
-
-      <div class="band fx-part" data-a="0.51" data-b="0.74" data-ramp="0.04">
-        <p class="line"><span class="sr-only">We clear the fog.</span><span aria-hidden="true"><span class="half half-l">We clear</span> <span class="half half-r">the fog.</span></span></p>
-      </div>
-
-      <div class="band fx-rise" data-a="0.78" data-b="1" data-ramp="0.07">
-        <h1 data-split data-accent-from="1">Websites, out of the fog.</h1>
-        <p class="sub">Silent Raven builds websites, brands, photography, search and AI tools for local businesses. AI drafts fast. People make it yours.</p>
-        <div class="cta-row">
-          <a class="btn" href="#contact">Book a free call</a>
-          <a class="link" href="#how">See how it works <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.5v10M2.5 7.5L7 12l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </div>
-      </div>
-
-      <div class="cue" aria-hidden="true"><i></i>Scroll</div>
-    </div>
-
-    <div class="static-hero">
-      <div class="sbg" aria-hidden="true"></div>
-      <div class="inner">
-        <p class="s-wm" aria-hidden="true"><span>Silent</span><span class="r">Raven<i>agency</i></span></p>
-        <p class="sr-only">Silent Raven Agency</p>
-        <h1>Websites,<br><span class="ac">out of the fog.</span></h1>
-        <p>Silent Raven builds websites, brands, photography, search and AI tools for local businesses. AI drafts fast. People make it yours.</p>
-        <a class="btn" href="#contact">Book a free call</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec story" id="story">
+  <header class="hero">
     <div class="wrap">
-      <p class="label rv">The usual story</p>
-      <h2 class="h2 rv" style="--i:1">You have heard this one before.</h2>
-      <ol class="pains">
-        <li class="pain">
-          <p class="pain-q"><span class="pain-t">The designer went quiet halfway through.</span></p>
-          <p class="pain-a">Here, every message gets a reply within one business day.</p>
-        </li>
-        <li class="pain">
-          <p class="pain-q"><span class="pain-t">Six weeks turned into six months.</span></p>
-          <p class="pain-a">AI drafts your site in hours instead of weeks. You launch sooner.</p>
-        </li>
-        <li class="pain">
-          <p class="pain-q"><span class="pain-t">Nobody could tell you what it would cost.</span></p>
-          <p class="pain-a">One free call, then a clear quote.</p>
-        </li>
-      </ol>
-      <p class="closing rv" style="--i:2">You should not need luck to get a website.</p>
-    </div>
-  </section>
-
-  <div class="horizon" aria-hidden="true"><i></i></div>
-
-  <section class="sec how" id="how">
-    <div class="wrap">
-      <div class="head">
-        <div>
-          <p class="label rv">How it works</p>
-          <h2 class="h2 rv" style="--i:1">Faster by design.</h2>
-        </div>
-      </div>
-      <ol class="cards">
-        <li class="rv" style="--i:2"><div class="card-in">
-          <div class="ico" aria-hidden="true"><svg viewBox="0 0 64 64"><path pathLength="1" d="M8 18h30"/><path pathLength="1" d="M8 30h46"/><path pathLength="1" d="M8 42h20"/><path pathLength="1" d="M46 38l2.4 5.6L54 46l-5.6 2.4L46 54l-2.4-5.6L38 46l5.6-2.4z"/></svg></div>
-          <span class="label">Step one</span>
-          <h3>AI drafts</h3>
-          <p>Layouts, first-pass copy and code are generated in hours instead of weeks.</p>
-        </div></li>
-        <li class="rv" style="--i:3"><div class="card-in">
-          <div class="ico" aria-hidden="true"><svg viewBox="0 0 64 64"><path pathLength="1" d="M5 32c8-12 18-18 27-18s19 6 27 18c-8 12-18 18-27 18S13 44 5 32z"/><circle pathLength="1" cx="32" cy="32" r="8.5"/><path pathLength="1" d="M32 6v4"/></svg></div>
-          <span class="label">Step two</span>
-          <h3>People decide</h3>
-          <p>Our designers refine every page, choose what stays, and check the details by hand.</p>
-        </div></li>
-        <li class="rv" style="--i:4"><div class="card-in">
-          <div class="ico" aria-hidden="true"><svg viewBox="0 0 64 64"><path pathLength="1" d="M6 52c16-2 30-12 39-27l5-11"/><path pathLength="1" d="M39 13l11 1-1 11"/><path pathLength="1" d="M12 41c9 0 17-3 24-10"/><path pathLength="1" d="M22 31c5 0 9-2 13-6"/></svg></div>
-          <span class="label">Step three</span>
-          <h3>You launch sooner</h3>
-          <p>Less time spent means a lower price and a live site while your competitors are still waiting.</p>
-        </div></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="sec services" id="work">
-    <div class="wrap">
-      <p class="label rv">The work</p>
-      <h2 class="h2 rv" style="--i:1">Five chapters. One story.</h2>
-      <p class="svc-intro rv" style="--i:2">We would rather show you than tell you. Each chapter walks through real projects, from the fog they started in to where they are now.</p>
-      <ul class="svc">
-        <li class="rv" style="--i:2"><a href="/services/web-development/"><span class="veil" aria-hidden="true"></span><span class="num">01</span><h3>Web Development</h3><p>Custom websites that bring in calls and bookings. Basic SEO comes with every build.</p><svg class="arr" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 11h15M12 5l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-        <li class="rv" style="--i:3"><a href="/services/brand-identity/"><span class="veil" aria-hidden="true"></span><span class="num">02</span><h3>Brand Identity and Design</h3><p>Logos, color and type that make you recognisable everywhere you show up.</p><svg class="arr" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 11h15M12 5l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-        <li class="rv" style="--i:4"><a href="/services/photography/"><span class="veil" aria-hidden="true"></span><span class="num">03</span><h3>Photography</h3><p>Real photos from a former professional photographer, with AI-enhanced edits and promo video as a plus.</p><svg class="arr" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 11h15M12 5l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-        <li class="rv" style="--i:5"><a href="/services/seo/"><span class="veil" aria-hidden="true"></span><span class="num">04</span><h3>SEO and Optimization</h3><p>Audits, fixes and monthly reports that get you found, even on the site you already have.</p><svg class="arr" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 11h15M12 5l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-        <li class="rv" style="--i:6"><a href="/services/ai-solutions/"><span class="veil" aria-hidden="true"></span><span class="num">05</span><h3>AI Solutions</h3><p>Chatbots, automations and AI built into the tools you already use, so the busywork runs itself.</p><svg class="arr" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 11h15M12 5l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-      </ul>
-      <p class="svc-start rv" style="--i:7"><a class="link" href="/services/web-development/">Start with chapter one <svg viewBox="0 0 14 14" aria-hidden="true" style="transform:rotate(-90deg)"><path d="M7 1.5v10M2.5 7.5L7 12l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-    </div>
-  </section>
-
-  <div class="horizon" aria-hidden="true"><i></i></div>
-
-  <section class="sec process" id="process">
-    <div class="wrap">
-      <div class="head">
-        <div>
-          <p class="label rv">Process</p>
-          <h2 class="h2 rv" style="--i:1">From first call to live.</h2>
-          <p class="intro rv" style="--i:2">Five steps. No surprises along the way.</p>
-        </div>
+      <p class="wordmark rv" aria-hidden="true"><span id="wm">Bryant Creative</span></p>
+      <div class="hero-grid">
+        <p class="label rv" style="--i:1">Creative studio</p>
+        <h1 class="rv" style="--i:2">Websites, brands, photography, search and AI.</h1>
         <div class="rv" style="--i:3">
-          <button class="hold" type="button" aria-describedby="holdHelp">
-            <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="46"/><circle class="fill" cx="50" cy="50" r="46"/></svg>
-            <span class="hold-label">Hold to clear the fog</span>
-          </button>
-          <span class="sr-only" id="holdHelp">Press and hold to reveal the five steps. They also appear by themselves after a few seconds.</span>
+          <p class="lede">For local businesses. AI drafts fast. People make it yours.</p>
+          <div class="hero-cta" style="margin-top:24px">
+            <a class="btn" href="#contact">Book a free call</a>
+            <a class="btn btn-ghost" href="#work">See the work</a>
+          </div>
         </div>
       </div>
-      <ol class="steps">
-        <li class="step"><i class="tick" aria-hidden="true"></i><div class="step-in"><span class="num">01</span><h3>Discover</h3><p>A call about your business, your customers and what the site needs to do.</p></div></li>
-        <li class="step"><i class="tick" aria-hidden="true"></i><div class="step-in"><span class="num">02</span><h3>Plan</h3><p>A site map and content outline you approve before design starts.</p></div></li>
-        <li class="step"><i class="tick" aria-hidden="true"></i><div class="step-in"><span class="num">03</span><h3>Design</h3><p>Full page designs for desktop and phone, revised with your feedback.</p></div></li>
-        <li class="step"><i class="tick" aria-hidden="true"></i><div class="step-in"><span class="num">04</span><h3>Build</h3><p>Development and testing across browsers and devices.</p></div></li>
-        <li class="step"><i class="tick" aria-hidden="true"></i><div class="step-in"><span class="num">05</span><h3>Launch</h3><p>Go-live, a walkthrough of your editor, and support after launch.</p></div></li>
+    </div>
+  </header>
+
+  <section class="sec" id="story">
+    <div class="wrap">
+      <p class="statement rv">Vague quotes. Slow replies. Months of waiting. <span class="muted">Not here. One studio, one call, a clear quote and work you can see.</span></p>
+    </div>
+  </section>
+
+  <section class="sec invert" id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label rv">(01) The work</p>
+        <div>
+          <h2 class="rv" style="--i:1">Five chapters. One story.</h2>
+          <p class="lede rv" style="--i:2">We would rather show you than tell you. Each chapter walks through real projects, from where they started to where they are now.</p>
+        </div>
+      </div>
+      <ul class="chapters">
+        <li class="rv"><a href="/services/web-development/"><span class="num">01</span><h3>Web Development</h3><p>Custom websites that bring in calls and bookings. Basic SEO comes with every build.</p><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li class="rv"><a href="/services/brand-identity/"><span class="num">02</span><h3>Brand Identity and Design</h3><p>Logos, color and type that make you recognisable everywhere you show up.</p><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li class="rv"><a href="/services/photography/"><span class="num">03</span><h3>Photography</h3><p>Real photos from a former professional photographer, with AI-enhanced edits and promo video as a plus.</p><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li class="rv"><a href="/services/seo/"><span class="num">04</span><h3>SEO and Optimization</h3><p>Audits, fixes and monthly reports that get you found, even on the site you already have.</p><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li class="rv"><a href="/services/ai-solutions/"><span class="num">05</span><h3>AI Solutions</h3><p>Chatbots, automations and AI built into the tools you already use, so the busywork runs itself.</p><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="approach">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label rv">(02) Approach</p>
+        <h2 class="rv" style="--i:1">Faster by design.</h2>
+      </div>
+      <ol class="points">
+        <li class="rv"><span class="num">01</span><h3>AI drafts</h3><p>Layouts, first-pass copy and code are generated in hours instead of weeks.</p></li>
+        <li class="rv" style="--i:1"><span class="num">02</span><h3>People decide</h3><p>A person refines every page, chooses what stays and checks the details by hand.</p></li>
+        <li class="rv" style="--i:2"><span class="num">03</span><h3>You launch sooner</h3><p>Less time spent means a lower price and a live project while your competitors are still waiting.</p></li>
       </ol>
     </div>
   </section>
 
-  <section class="sec proof" id="proof">
+  <section class="sec" id="process">
     <div class="wrap">
-      <div class="frame rv"><img src="assets/hero-ending.jpg" width="1920" height="1080" loading="lazy" alt="A black raven in profile, emerging from cold fog."></div>
+      <div class="sec-head">
+        <p class="label rv">(03) Process</p>
+        <div>
+          <h2 class="rv" style="--i:1">From first call to live.</h2>
+          <p class="lede rv" style="--i:2">Five steps. No surprises. Every message answered within one business day.</p>
+        </div>
+      </div>
+      <ol class="steps rv">
+        <li><span class="num">01</span><h3>Discover</h3><p>A call about your business, your customers and what you need.</p></li>
+        <li><span class="num">02</span><h3>Plan</h3><p>A clear outline and a written quote you approve before work starts.</p></li>
+        <li><span class="num">03</span><h3>Create</h3><p>Designs, photos or copy, revised with your feedback.</p></li>
+        <li><span class="num">04</span><h3>Build</h3><p>Development and testing across browsers and devices.</p></li>
+        <li><span class="num">05</span><h3>Launch</h3><p>Go-live, a walkthrough, and support after launch.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="proof">
+    <div class="wrap proof-grid">
+      <p class="proof-mark rv" aria-hidden="true">BC</p>
       <div>
-        <p class="label rv" style="--i:1">Proof</p>
-        <h2 class="h2 rv" style="--i:2">You just scrolled our work.</h2>
-        <p class="body rv" style="--i:3">This page is a Silent Raven build. AI did the drafting. A person made every call. No template, no page builder, nothing borrowed.</p>
-        <ul class="facts rv" style="--i:4">
-          <li>Made for this brand only.</li>
-          <li>Plain, fast code.</li>
-          <li>Works on phones and laptops.</li>
+        <p class="label rv">(04) Proof</p>
+        <h2 class="rv" style="--i:1;margin-top:20px">You are looking at our work.</h2>
+        <p class="rv" style="--i:2">This site is a Bryant Creative build. AI did the drafting. A person made every call. No template, no page builder.</p>
+        <ul class="facts rv" style="--i:3">
+          <li>Made for this brand only</li>
+          <li>Plain, fast code</li>
+          <li>Works on phones and laptops</li>
         </ul>
-        <p class="note rv" style="--i:5">Client projects will land here as they launch.</p>
       </div>
     </div>
   </section>
 
-  <div class="horizon" aria-hidden="true"><i></i></div>
-
-  <section class="sec faq" id="faq">
+  <section class="sec" id="faq">
     <div class="wrap">
-      <div>
-        <p class="label rv">Questions</p>
-        <h2 class="h2 rv" style="--i:1">Fair questions.</h2>
+      <div class="sec-head">
+        <p class="label rv">(05) Questions</p>
+        <h2 class="rv" style="--i:1">Fair questions.</h2>
       </div>
-      <div class="qas rv" style="--i:2">
-        <div class="qa"><h3 class="sr-only">How much will it cost?</h3><button type="button" aria-expanded="false" aria-controls="qa1">How much will it cost?<i class="pm" aria-hidden="true"></i></button><div class="qa-a" id="qa1"><div><p>Every site is different, so we do not post a price list. After one free call you get a clear quote. No obligation.</p></div></div></div>
-        <div class="qa"><h3 class="sr-only">How long does it take?</h3><button type="button" aria-expanded="false" aria-controls="qa2">How long does it take?<i class="pm" aria-hidden="true"></i></button><div class="qa-a" id="qa2"><div><p>Less time than you are used to. AI produces the first drafts in hours instead of weeks, so the time goes into getting the details right.</p></div></div></div>
-        <div class="qa"><h3 class="sr-only">Will an AI-built site look like everyone else's?</h3><button type="button" aria-expanded="false" aria-controls="qa3">Will an AI-built site look like everyone else's?<i class="pm" aria-hidden="true"></i></button><div class="qa-a" id="qa3"><div><p>No. AI gives us a fast first draft. Our designers refine every page, choose what stays, and check the details by hand. Your site is built around your brand and your customers.</p></div></div></div>
-        <div class="qa"><h3 class="sr-only">Will I be left waiting for answers?</h3><button type="button" aria-expanded="false" aria-controls="qa4">Will I be left waiting for answers?<i class="pm" aria-hidden="true"></i></button><div class="qa-a" id="qa4"><div><p>No. Every message gets a reply within one business day.</p></div></div></div>
-        <div class="qa"><h3 class="sr-only">Can I update the site myself?</h3><button type="button" aria-expanded="false" aria-controls="qa5">Can I update the site myself?<i class="pm" aria-hidden="true"></i></button><div class="qa-a" id="qa5"><div><p>Yes. At launch we walk you through your editor, and we are here for support afterward.</p></div></div></div>
-        <div class="qa"><h3 class="sr-only">What happens after launch?</h3><button type="button" aria-expanded="false" aria-controls="qa6">What happens after launch?<i class="pm" aria-hidden="true"></i></button><div class="qa-a" id="qa6"><div><p>If you want it, we look after hosting, updates and search improvements on a monthly plan.</p></div></div></div>
-        <div class="qa"><h3 class="sr-only">Can you help with a site I already have?</h3><button type="button" aria-expanded="false" aria-controls="qa7">Can you help with a site I already have?<i class="pm" aria-hidden="true"></i></button><div class="qa-a" id="qa7"><div><p>Yes. We audit and improve existing sites, including WordPress, and can add new photos or a brand refresh without rebuilding everything.</p></div></div></div>
+      <div class="qas rv">
+        <details><summary>How much will it cost?</summary><p>Every project is different, so we do not post a price list. After one free call you get a clear, written quote. No obligation.</p></details>
+        <details><summary>How long does it take?</summary><p>Less time than you are used to. AI produces first drafts in hours instead of weeks, so the time goes into getting the details right.</p></details>
+        <details><summary>Will AI-made work look like everyone else's?</summary><p>No. AI gives us a fast first draft. A person refines every page, chooses what stays and checks the details by hand.</p></details>
+        <details><summary>Can you help with a site I already have?</summary><p>Yes. We audit and improve existing sites, including WordPress, and can add new photos or a brand refresh without rebuilding everything.</p></details>
+        <details><summary>Will I be left waiting for answers?</summary><p>No. Every message gets a reply within one business day.</p></details>
+        <details><summary>What happens after launch?</summary><p>If you want it, we look after hosting, updates and search improvements on a monthly plan.</p></details>
       </div>
     </div>
   </section>
 
-  <section class="sec contact" id="contact">
-    <div class="motes" aria-hidden="true"><i style="left:8%;--d:19s;--dl:-3s;--x:40px"></i><i style="left:19%;--d:26s;--dl:-14s;--x:-30px"></i><i style="left:33%;--d:22s;--dl:-8s;--x:24px"></i><i style="left:47%;--d:17s;--dl:-11s;--x:-18px"></i><i style="left:58%;--d:24s;--dl:-2s;--x:36px"></i><i style="left:71%;--d:20s;--dl:-16s;--x:-26px"></i><i style="left:84%;--d:28s;--dl:-6s;--x:20px"></i><i style="left:93%;--d:18s;--dl:-9s;--x:-34px"></i></div>
-    <div class="wrap">
+  <section class="sec invert" id="contact">
+    <div class="wrap contact-grid">
       <div>
-        <p class="label rv">Start here</p>
-        <h2 class="h2 rv" style="--i:1">Let's build yours.</h2>
+        <p class="label rv">(06) Start here</p>
+        <h2 class="rv" style="--i:1;margin-top:20px">Let's build yours.</h2>
         <p class="lede rv" style="--i:2">Tell us about your business. We reply within one business day.</p>
       </div>
-      <div class="panel rv" style="--i:3">
-        <div class="form-wrap">
-          <form id="contactForm" novalidate>
-            <div class="row">
-              <label class="field"><span>Your name</span><input type="text" name="name" autocomplete="name" required></label>
-              <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
-            </div>
-            <label class="field"><span>Business name</span><input type="text" name="business" autocomplete="organization"></label>
-            <label class="field"><span>What do you need?</span>
-              <select name="need">
-                <option value="web-development">Web development</option>
-                <option value="brand-identity">Brand identity and design</option>
-                <option value="photography">Photography</option>
-                <option value="seo">SEO and optimization</option>
-                <option value="ai-solutions">AI solutions</option>
-                <option value="not-sure">Not sure yet</option>
-              </select>
-            </label>
-            <label class="field"><span>Anything we should know?</span><textarea name="message" rows="4"></textarea></label>
-            <button class="btn" type="submit">Book a free call</button>
-            <p class="fine" id="formNote" role="status" aria-live="polite"></p>
-          </form>
-        </div>
-        <div class="thanks" id="thanks" tabindex="-1">
+      <div class="rv" style="--i:3">
+        <form class="form" id="contactForm" novalidate>
+          <div class="row">
+            <label class="field"><span>Your name</span><input type="text" name="name" autocomplete="name" required></label>
+            <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+          </div>
+          <label class="field"><span>Business name</span><input type="text" name="business" autocomplete="organization"></label>
+          <label class="field"><span>What do you need?</span>
+            <select name="need">
+              <option value="web-development">Web development</option>
+              <option value="brand-identity">Brand identity and design</option>
+              <option value="photography">Photography</option>
+              <option value="seo">SEO and optimization</option>
+              <option value="ai-solutions">AI solutions</option>
+              <option value="not-sure">Not sure yet</option>
+            </select>
+          </label>
+          <label class="field"><span>Anything we should know?</span><textarea name="message" rows="4"></textarea></label>
+          <button class="btn" type="submit">Book a free call <span class="arrow" aria-hidden="true">&rarr;</span></button>
+          <p class="fine" id="formNote" role="status" aria-live="polite"></p>
+        </form>
+        <div class="thanks" id="thanks" tabindex="-1" hidden>
           <h3>Thank you.</h3>
           <p>This form is in preview mode, so nothing was sent yet.</p>
         </div>
@@ -598,347 +185,50 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 
 <footer class="foot">
   <div class="wrap">
-    <div>
-      <a class="brand" href="#top">Silent Raven</a>
-      <p class="tagline">Silent Raven Agency. Websites, brands, photography, search and AI.</p>
+    <div class="foot-top">
+      <a class="brand" href="/">Bryant Creative</a>
+      <nav class="foot-links" aria-label="Chapters">
+        <a href="/services/web-development/">Web Development</a>
+        <a href="/services/brand-identity/">Brand Identity</a>
+        <a href="/services/photography/">Photography</a>
+        <a href="/services/seo/">SEO</a>
+        <a href="/services/ai-solutions/">AI Solutions</a>
+      </nav>
     </div>
-    <p class="ai">The hero film and images on this page were made with AI and directed by people. That is how we work.</p>
-    <p class="copy">© 2026 Silent Raven Agency</p>
+    <div class="foot-bottom">
+      <p>&copy; 2026 Bryant Creative</p>
+      <p>Websites, brands, photography, search and AI.</p>
+    </div>
   </div>
 </footer>
 
 <script>
 (() => {
   'use strict';
+  document.documentElement.classList.remove('no-js');
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const root = document.documentElement;
-  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
-  const smoothstep = (p, e0, e1) => { const t = clamp((p - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
-  const RM = matchMedia('(prefers-reduced-motion: reduce)');
 
-  /* ---------- split the settle headline into words, once ---------- */
-  $$('[data-split]').forEach(el => {
-    const text = el.textContent.trim();
-    const words = text.split(/\s+/);
-    const sr = document.createElement('span'); sr.className = 'sr-only'; sr.textContent = text;
-    const vis = document.createElement('span'); vis.setAttribute('aria-hidden', 'true');
-    words.forEach((w, i) => {
-      const s = document.createElement('span'); s.className = 'w'; s.textContent = w;
-      s.style.setProperty('--th', (i / words.length * 0.42).toFixed(3));
-      if (el.dataset.accentFrom !== undefined && i >= +el.dataset.accentFrom) s.classList.add('ac');
-      if (el.dataset.accentFrom !== undefined && i === +el.dataset.accentFrom) vis.append(document.createElement('br'));
-      vis.append(s);
-      if (i < words.length - 1) vis.append(' ');
-    });
-    el.textContent = ''; el.append(sr, vis);
-  });
+  /* the wordmark fills the width of the page, edge to edge */
+  const wm = $('#wm'), box = wm && wm.parentElement;
+  function fit() {
+    if (!wm) return;
+    box.style.fontSize = '100px';
+    const w = wm.getBoundingClientRect().width;
+    if (w) box.style.fontSize = (100 * box.clientWidth / w).toFixed(2) + 'px';
+  }
+  fit();
+  addEventListener('resize', fit, { passive: true });
+  if (document.fonts) document.fonts.ready.then(fit);
 
-  /* ---------- hero scrub ---------- */
-  const hero = $('.hero'), stage = $('.stage'), video = $('#heroVideo');
-  const posterLayer = $('.poster'), still = $('.still'), cue = $('.cue');
-  const VIDEO_URL = 'assets/hero-scrub.mp4';
-  const bands = $$('.band').map((el, i, arr) => ({
-    el, a: +el.dataset.a, b: +el.dataset.b, ramp: +el.dataset.ramp || 0,
-    first: i === 0, last: i === arr.length - 1, op: -1, k: -1, live: null
-  }));
+  /* entrances */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.1 });
+  $$('.rv').forEach(el => io.observe(el));
 
-  let heroTop = 0, heroRange = 1;
-  function measure() {
-    heroTop = hero.getBoundingClientRect().top + scrollY;
-    heroRange = Math.max(1, hero.offsetHeight - innerHeight);
-  }
-  const heroProgress = () => clamp((scrollY - heroTop) / heroRange, 0, 1);
-
-  // the wordmark is sized to span the stage edge to edge
-  const wmBox = $('.wm-line .wm-t'), wmText = $('.wm-line .wm-in');
-  let wmSize = 0;
-  function fitWordmark() {
-    if (!wmBox || !wmBox.clientWidth) return;
-    const cur = parseFloat(getComputedStyle(wmBox).fontSize);
-    const w = wmText.getBoundingClientRect().width;
-    if (!w) return;
-    const next = Math.min(cur * wmBox.clientWidth / w, innerHeight * 0.3);
-    if (Math.abs(next - cur) > 0.5) { wmSize = next; stage.style.setProperty('--wm', next.toFixed(1) + 'px'); }
-  }
-
-  let videoReady = false, videoFailed = false;
-  let loadK = 0, loadStart = 0;
-  let stillShown = -1, cueOn = null;
-
-  function updateCaptions(p) {
-    for (const b of bands) {
-      const f = Math.min(0.02, (b.b - b.a) / 3);
-      const op = (b.first ? 1 : smoothstep(p, b.a, b.a + f)) * (b.last ? 1 : 1 - smoothstep(p, b.b - f, b.b));
-      let k = clamp((p - b.a) / (b.ramp || Math.min(0.025, (b.b - b.a) * 0.35)), 0, 1);
-      if (b.first) k = Math.max(k, loadK);
-      if (Math.abs(op - b.op) > 0.008 || (op !== b.op && (op === 0 || op === 1))) {
-        b.op = op; b.el.style.opacity = op.toFixed(3);
-        const live = op > 0.5;
-        if (live !== b.live) { b.live = live; b.el.classList.toggle('live', live); }
-      }
-      if (Math.abs(k - b.k) > 0.008 || (k !== b.k && (k === 0 || k === 1))) {
-        b.k = k; b.el.style.setProperty('--k', k.toFixed(3));
-      }
-    }
-    // the sharp ending still: fades in at rest, or carries the whole reveal if the video is not there
-    const s = videoReady ? smoothstep(p, 0.95, 0.995) : smoothstep(p, 0.28, 0.72);
-    if (Math.abs(s - stillShown) > 0.01 || (s !== stillShown && (s === 0 || s === 1))) {
-      stillShown = s; still.style.opacity = s.toFixed(3);
-    }
-    const c = p < 0.03;
-    if (c !== cueOn) { cueOn = c; cue.classList.toggle('on', c); }
-  }
-
-  // gated seeks: never write currentTime while a seek is in flight
-  let seekBusy = false, pendingTime = null;
-  function requestSeek(t) {
-    if (!videoReady || !video.duration) return;
-    t = clamp(t, 0, video.duration - 0.04);
-    if (seekBusy) { pendingTime = t; return; }
-    if (Math.abs(video.currentTime - t) < 0.004) return;
-    seekBusy = true;
-    video.currentTime = t;
-  }
-  video.addEventListener('seeked', () => {
-    seekBusy = false;
-    if (pendingTime !== null) { const t = pendingTime; pendingTime = null; requestSeek(t); }
-  });
-  video.addEventListener('error', () => {
-    seekBusy = false; pendingTime = null;
-    if (video.src) failVideo();
-  });
-
-  // lerped display time, in a loop that rests
-  let target = 0, shown = 0, rafId = null, lastTick = 0, heroOnScreen = true;
-  function tick(now) {
-    const dt = Math.min(100, now - (lastTick || now));
-    lastTick = now;
-    const k = 0.16;
-    shown += (target - shown) * (1 - Math.pow(1 - k, dt / 16.667));
-    if (Math.abs(target - shown) < 0.0005) { shown = target; rafId = null; lastTick = 0; }
-    else rafId = requestAnimationFrame(tick);
-    if (video.duration) requestSeek(shown * video.duration);
-    updateCaptions(shown);
-  }
-  function onScroll() {
-    target = heroProgress();
-    if (rafId === null && heroOnScreen) rafId = requestAnimationFrame(tick);
-  }
-  new IntersectionObserver(es => {
-    heroOnScreen = es[0].isIntersecting;
-    if (heroOnScreen && scrubOn) onScroll();
-  }).observe(hero);
-
-  function loadRamp(now) {
-    if (!loadStart) loadStart = now;
-    const t = clamp((now - loadStart) / 1500, 0, 1);
-    loadK = 1 - Math.pow(1 - t, 3);
-    updateCaptions(shown);
-    if (t < 1 && scrubOn) requestAnimationFrame(loadRamp);
-  }
-
-  function failVideo() {
-    videoFailed = true; videoReady = false;
-    stage.classList.add('video-failed');
-    stillShown = -1; updateCaptions(shown);
-  }
-  async function loadHeroBlob() {
-    const ctrl = new AbortController();
-    const watchdog = setTimeout(() => ctrl.abort(), 20000);
-    try {
-      const res = await fetch(VIDEO_URL, { signal: ctrl.signal });
-      if (!res.ok) throw new Error('video ' + res.status);
-      const blob = await res.blob();
-      video.src = URL.createObjectURL(blob);
-      video.load();
-      video.addEventListener('canplay', () => {
-        videoReady = true;
-        requestSeek(heroProgress() * video.duration);
-        stage.classList.add('video-ready');
-        stillShown = -1; updateCaptions(shown);
-      }, { once: true });
-    } finally { clearTimeout(watchdog); }
-  }
-  let heroInit = false;
-  function initHeroOnce() {
-    if (heroInit) return; heroInit = true;
-    posterLayer.style.backgroundImage = "url('assets/hero-poster.jpg')";
-    still.src = 'assets/hero-ending.jpg';
-    let started = false;
-    const start = () => { if (started) return; started = true; loadHeroBlob().catch(failVideo); };
-    const img = new Image(); img.onload = start; img.onerror = start; img.src = 'assets/hero-poster.jpg';
-    setTimeout(start, 4000);
-    requestAnimationFrame(loadRamp);
-    requestAnimationFrame(() => stage.classList.add('wm-on'));
-    // refit whenever the wordmark's own width changes, for example when its font finishes loading
-    if (document.fonts && document.fonts.load) document.fonts.load('800 100px Lexend').then(() => { fitWordmark(); fitWordmark(); }).catch(() => {});
-    if ('ResizeObserver' in window) new ResizeObserver(() => { if (scrubOn) fitWordmark(); }).observe(wmText);
-  }
-
-  /* ---------- the five static-hero gates, decided live ---------- */
-  const GATES = [
-    '(max-width: 720px)',
-    '(orientation: portrait) and (max-width: 1024px)',
-    '(orientation: portrait) and (pointer: coarse)',
-    '(orientation: landscape) and (pointer: coarse) and (max-height: 560px)',
-    '(prefers-reduced-motion: reduce)'
-  ];
-  let scrubOn = false;
-  function enableScrub() {
-    if (scrubOn) return; scrubOn = true;
-    measure();
-    fitWordmark(); fitWordmark();
-    initHeroOnce();
-    addEventListener('scroll', onScroll, { passive: true });
-    bands.forEach(b => { b.op = -1; b.k = -1; });
-    stillShown = -1; cueOn = null;
-    if (loadK < 1) requestAnimationFrame(loadRamp);
-    target = shown = heroProgress();
-    updateCaptions(shown);
-    onScroll();
-    if (video.duration) requestSeek(shown * video.duration);
-  }
-  function disableScrub() {
-    if (!scrubOn) return; scrubOn = false;
-    removeEventListener('scroll', onScroll);
-    if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; lastTick = 0; }
-  }
-  function applyHeroMode() {
-    if (GATES.some(q => matchMedia(q).matches)) disableScrub();
-    else enableScrub();
-    pageTick();
-  }
-  const MQLS = GATES.map(q => matchMedia(q));
-  MQLS.forEach(m => m.addEventListener('change', applyHeroMode));
-  addEventListener('resize', () => { measure(); if (scrubOn) { fitWordmark(); fitWordmark(); onScroll(); } schedulePage(); }, { passive: true });
-
-  /* ---------- page-level scroll: the fog thins as you go, the nav settles ---------- */
-  const nav = $('.nav');
-  let pageRaf = null, fogV = -1, emberV = -1, navSolid = null;
-  function pageTick() {
-    pageRaf = null;
-    const max = Math.max(1, root.scrollHeight - innerHeight);
-    const t = clamp(scrollY / max, 0, 1);
-    const fog = 1 - smoothstep(t, 0.3, 0.92) * 0.82;
-    const ember = smoothstep(t, 0.62, 1);
-    if (Math.abs(fog - fogV) > 0.01) { fogV = fog; root.style.setProperty('--fog', fog.toFixed(3)); }
-    if (Math.abs(ember - emberV) > 0.01) { emberV = ember; root.style.setProperty('--ember', ember.toFixed(3)); }
-    const solid = scrollY > (scrubOn ? heroTop + heroRange + innerHeight - 90 : 60);
-    if (solid !== navSolid) { navSolid = solid; nav.classList.toggle('solid', solid); }
-  }
-  function schedulePage() { if (pageRaf === null) pageRaf = requestAnimationFrame(pageTick); }
-  addEventListener('scroll', schedulePage, { passive: true });
-
-  /* ---------- section entrances and living elements ---------- */
-  const secs = $$('.sec');
-  const enterIO = new IntersectionObserver(es => {
-    es.forEach(e => {
-      if (!e.isIntersecting) return;
-      e.target.classList.add('in');
-      setTimeout(() => e.target.classList.add('done'), 2000);
-      enterIO.unobserve(e.target);
-    });
-  }, { threshold: 0.14 });
-  secs.forEach(s => enterIO.observe(s));
-
-  const liveIO = new IntersectionObserver(es => {
-    es.forEach(e => e.target.classList.toggle('live', e.isIntersecting));
-  }, { rootMargin: '10% 0px' });
-  [...secs, ...$$('.horizon')].forEach(s => liveIO.observe(s));
-
-  const onceIO = new IntersectionObserver(es => {
-    es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); onceIO.unobserve(e.target); } });
-  }, { threshold: 0.65 });
-  $$('.pain, .horizon').forEach(el => onceIO.observe(el));
-
-  document.addEventListener('visibilitychange', () => document.body.classList.toggle('paused', document.hidden));
-
-  /* ---------- the one interactive moment: hold to clear the fog ---------- */
-  const proc = $('.process'), holdBtn = $('.hold'), holdLabel = $('.hold-label');
-  const steps = $$('.step').map(el => ({ el, c: -1 }));
-  let P = 0, holding = false, cleared = false, auto = false, pinned = false;
-  let holdRaf = null, holdLast = 0, pShown = -1, labelText = '';
-  function setLabel(t) { if (t !== labelText) { labelText = t; holdLabel.textContent = t; } }
-  function paintHold() {
-    if (Math.abs(P - pShown) > 0.004 || (P !== pShown && (P === 0 || P === 1))) {
-      pShown = P; holdBtn.style.setProperty('--p', P.toFixed(3));
-    }
-    steps.forEach((s, i) => {
-      const c = clamp(P * steps.length - i, 0, 1);
-      if (Math.abs(c - s.c) > 0.008 || (c !== s.c && (c === 0 || c === 1))) {
-        s.c = c; s.el.style.setProperty('--c', c.toFixed(3));
-      }
-    });
-  }
-  function finishHold() {
-    P = 1; cleared = true; holding = false; auto = false;
-    proc.classList.add('cleared'); holdBtn.classList.remove('holding');
-    setLabel('All clear'); paintHold();
-  }
-  function holdTick(now) {
-    const dt = Math.min(100, now - (holdLast || now)); holdLast = now;
-    if (holding || auto) P = Math.min(1, P + dt / (auto ? 2600 : 2100));
-    else P += (0 - P) * (1 - Math.pow(1 - 0.07, dt / 16.667));
-    if (P >= 1) { finishHold(); holdRaf = null; holdLast = 0; return; }
-    if (!holding && !auto && P < 0.002) { P = 0; paintHold(); holdRaf = null; holdLast = 0; setLabel('Hold to clear the fog'); return; }
-    paintHold();
-    holdRaf = requestAnimationFrame(holdTick);
-  }
-  function runHold() { if (holdRaf === null && !cleared) holdRaf = requestAnimationFrame(holdTick); }
-  function startHold() {
-    if (cleared) return;
-    if (RM.matches) { finishHold(); return; }
-    holding = true; holdBtn.classList.add('holding'); setLabel('Keep holding'); runHold();
-  }
-  function endHold() {
-    if (!holding) return;
-    holding = false; holdBtn.classList.remove('holding');
-    if (!cleared) runHold();
-  }
-  holdBtn.addEventListener('pointerdown', e => { if (e.button === 0 || e.pointerType !== 'mouse') startHold(); });
-  ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach(t => holdBtn.addEventListener(t, endHold));
-  holdBtn.addEventListener('contextmenu', e => e.preventDefault());
-  holdBtn.addEventListener('keydown', e => {
-    if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); startHold(); }
-  });
-  holdBtn.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') endHold(); });
-  // nobody is ever locked out: the steps clear by themselves after a few seconds in view
-  let autoTimer = null;
-  new IntersectionObserver(es => {
-    const vis = es[0].isIntersecting;
-    clearTimeout(autoTimer);
-    if (vis && !cleared) autoTimer = setTimeout(() => { if (!cleared && !holding) { auto = true; runHold(); } }, 6500);
-  }, { threshold: 0.35 }).observe($('.steps'));
-
-  /* ---------- reduced motion, honored live in both directions ---------- */
-  function pinToFinalStates() {
-    if (!cleared) { pinned = true; finishHold(); }
-    $$('.sec, .pain, .horizon').forEach(el => el.classList.add('in'));
-  }
-  function unpinFinalStates() {
-    if (pinned) {
-      pinned = false; cleared = false; P = 0; pShown = -1;
-      steps.forEach(s => { s.c = -1; });
-      proc.classList.remove('cleared'); setLabel('Hold to clear the fog'); paintHold();
-    }
-  }
-  RM.addEventListener('change', e => {
-    if (e.matches) pinToFinalStates();
-    else { unpinFinalStates(); applyHeroMode(); }
-  });
-
-  /* ---------- questions ---------- */
-  $$('.qa').forEach(item => {
-    const btn = $('button', item);
-    btn.addEventListener('click', () => {
-      const open = item.classList.toggle('open');
-      btn.setAttribute('aria-expanded', String(open));
-    });
-  });
-
-  /* ---------- the form: preview mode, nothing is sent ---------- */
-  const form = $('#contactForm'), panel = $('.panel'), note = $('#formNote'), thanks = $('#thanks');
+  /* the form: preview mode, nothing is sent */
+  const form = $('#contactForm'), note = $('#formNote'), thanks = $('#thanks');
   // chapter pages link here as /?service=<slug>#contact, so the right service is already picked
   const wanted = new URLSearchParams(location.search).get('service');
   if (wanted && form.need.querySelector(`option[value="${CSS.escape(wanted)}"]`)) form.need.value = wanted;
@@ -950,18 +240,10 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
       bad.focus();
       return;
     }
-    note.textContent = '';
-    panel.classList.add('sent');
-    form.setAttribute('aria-hidden', 'true');
-    $$('input,select,textarea,button', form).forEach(el => { el.disabled = true; });
-    setTimeout(() => thanks.focus({ preventScroll: true }), 400);
+    form.hidden = true;
+    thanks.hidden = false;
+    thanks.focus();
   });
-
-  /* ---------- go ---------- */
-  measure();
-  if (RM.matches) pinToFinalStates(); else paintHold();
-  applyHeroMode();
-  addEventListener('load', () => { measure(); if (scrubOn) onScroll(); pageTick(); });
 })();
 </script>
 </body>
