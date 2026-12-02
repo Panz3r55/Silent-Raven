@@ -141,7 +141,7 @@
   <b aria-hidden="true">03</b>
 </a>
 
-<!-- footer: the call to action, links, and a giant wordmark that rises in as you reach the bottom.
+<!-- footer: the call to action, links and the copyright.
      PLACEHOLDER: social links and direct contact details go in the "Elsewhere" column once Burke picks them. -->
 <footer class="ft">
   <div class="wrap">
@@ -160,14 +160,6 @@
         <a href="/#work">The work</a>
         <a href="/contact/">Contact</a>
       </nav>
-      <nav class="ft-col" aria-label="Services">
-        <p class="ft-h">Services</p>
-        <a href="/services/ai-solutions/">AI</a>
-        <a href="/services/brand-identity/">Branding</a>
-        <a href="/services/web-development/">Web development</a>
-        <a href="/services/photography/">Photography</a>
-        <a href="/services/seo/">SEO</a>
-      </nav>
       <div class="ft-col">
         <p class="ft-h">Elsewhere</p>
         <a href="/contact/">Send a message</a>
@@ -179,17 +171,11 @@
       <a href="#top" class="ft-top">Back to top &uarr;</a>
     </div>
   </div>
-  <p class="ft-mark" aria-hidden="true"><span>Bryant</span><span>Creative</span></p>
   <script>
   (() => {
     const f = document.currentScript.closest('.ft');
     f.querySelector('.ft-year').textContent = new Date().getFullYear();
     f.querySelector('.ft-top').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
-    const m = f.querySelector('.ft-mark');
-    if ('IntersectionObserver' in window) {
-      m.classList.add('is-armed');
-      new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { m.classList.add('in'); o.disconnect(); } }), { threshold: .25 }).observe(m);
-    }
   })();
   </script>
 </footer>
