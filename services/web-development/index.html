@@ -15,7 +15,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230A0A0A'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Impact,Arial Narrow,sans-serif' font-size='16' fill='%23FFFFFF'%3EBC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Courier+Prime&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Courier+Prime&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Web Development","serviceType":"Web Development","description":"Custom websites for local businesses, built fast with AI and finished by people. Basic SEO is included in every build.","url":"https://silent-raven.vercel.app/services/web-development/","provider":{"@type":"ProfessionalService","name":"Bryant Creative","url":"https://silent-raven.vercel.app/"}}</script>
 </head>
@@ -158,21 +158,57 @@
   <b aria-hidden="true">01</b>
 </a>
 
-<footer class="foot">
+<!-- footer: the call to action, links, and a giant wordmark that rises in as you reach the bottom.
+     PLACEHOLDER: social links and direct contact details go in the "Elsewhere" column once Burke picks them. -->
+<footer class="ft">
   <div class="wrap">
-    <a class="big" href="/">Bryant Creative</a>
-    <nav class="foot-links" aria-label="Chapters">
-      <a href="/services/web-development/">Web Development</a>
-      <a href="/services/brand-identity/">Brand Identity</a>
-      <a href="/services/photography/">Photography</a>
-      <a href="/services/seo/">SEO</a>
-      <a href="/services/ai-solutions/">AI Solutions</a>
-    </nav>
-    <div class="foot-bottom">
-      <p>&copy; 2026 Bryant Creative</p>
-      <p>Made with AI. Finished by a person.</p>
+    <a class="ft-cta" href="/contact/">
+      <span class="ft-kick">Got something in mind?</span>
+      <span class="ft-big">Let's make <span class="q">something.</span><span class="ft-arrow" aria-hidden="true">&rarr;</span></span>
+    </a>
+    <div class="ft-grid">
+      <div class="ft-col ft-about">
+        <p class="ft-name">Bryant Creative</p>
+        <p>Websites, brands, photos, search and AI. Made by a person.</p>
+      </div>
+      <nav class="ft-col" aria-label="Footer">
+        <p class="ft-h">Site</p>
+        <a href="/">Home</a>
+        <a href="/#work">The work</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <nav class="ft-col" aria-label="Services">
+        <p class="ft-h">Services</p>
+        <a href="/services/ai-solutions/">AI</a>
+        <a href="/services/brand-identity/">Branding</a>
+        <a href="/services/web-development/">Web development</a>
+        <a href="/services/photography/">Photography</a>
+        <a href="/services/seo/">SEO</a>
+      </nav>
+      <div class="ft-col">
+        <p class="ft-h">Elsewhere</p>
+        <a href="/contact/">Send a message</a>
+        <!-- PLACEHOLDER: add social links here, e.g. <a href="https://instagram.com/...">Instagram</a> -->
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <p>&copy; <span class="ft-year">2026</span> Bryant Creative</p>
+      <a href="#top" class="ft-top">Back to top &uarr;</a>
     </div>
   </div>
+  <p class="ft-mark" aria-hidden="true"><span>Bryant</span><span>Creative</span></p>
+  <script>
+  (() => {
+    const f = document.currentScript.closest('.ft');
+    f.querySelector('.ft-year').textContent = new Date().getFullYear();
+    f.querySelector('.ft-top').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+    const m = f.querySelector('.ft-mark');
+    if ('IntersectionObserver' in window) {
+      m.classList.add('is-armed');
+      new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { m.classList.add('in'); o.disconnect(); } }), { threshold: .25 }).observe(m);
+    }
+  })();
+  </script>
 </footer>
 <script>
 (() => {

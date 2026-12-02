@@ -53,3 +53,7 @@ The work section follows the logos. Websites: HARP Rescue, Burke Bryant and King
 `/contact/` has a numbered form: name, email, a "What's it about?" dropdown (AI transformation, Branding, UX, Custom web applications and development, Photography, General inquiry) and a message. The header's Contact link and every "Get a quote" button on the service pages point here, and `?topic=` picks the dropdown option (for example `/contact/?topic=Photography`).
 
 Messages are sent with [Web3Forms](https://web3forms.com) (free, no server needed). To switch it on, get an access key there for the inbox that should receive messages and paste it into `FORM_KEY` near the top of the script in `contact/index.html`. The key is set, so the form sends for real; with an empty key it falls back to a "preview mode" note.
+
+## Footer
+
+Every page ends with the same black footer: a "Let's make something." call to action that links to the contact page, Site and Services links, an "Elsewhere" column, the copyright (the year updates itself) with a back-to-top link, and a giant BRYANT CREATIVE wordmark that rises in as you reach the bottom. Social links and direct contact details are placeholders (see the PLACEHOLDER comments in the footer) until Burke picks which to show. The footer markup is repeated in each page's HTML, so a change needs to be made in all seven pages.
