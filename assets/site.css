@@ -100,6 +100,9 @@ a:hover .arrow,button:hover .arrow{transform:translateX(5px)}
 .loud .t-m{font-size:clamp(26px,3.6vw,60px);line-height:1.02;margin-top:.2em}
 .loud .t-s{font-size:clamp(20px,2.2vw,36px);line-height:1.1;margin-top:.8em;letter-spacing:.01em}
 .scrub{display:none}
+.loud .mask{display:none}
+.is-scrub .g-create .beat{position:relative}
+.is-scrub .mask{display:block;position:absolute;inset:0;opacity:0;color:transparent;background-image:var(--img);background-size:cover;background-position:50% 20%;-webkit-background-clip:text;background-clip:text}
 
 .story.is-scrub{height:720vh;padding:0}
 .is-scrub .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}

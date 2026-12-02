@@ -61,7 +61,10 @@
           <span class="t-s q beat rv" data-in=".21" data-out=".30" data-fx="wipe" style="--i:3">who went solo to do what he loves:</span>
         </p>
         <p class="g g-create">
-          <span class="t-xl beat rv" data-in=".32" data-out=".54" data-fx="zoom" style="--i:4">create.</span>
+          <span class="t-xl beat rv" data-in=".32" data-out=".54" data-fx="zoom" style="--i:4">create.<!--
+            Burke's photos show through the letters while CREATE fills the screen, one after another as you scroll.
+            To change or add photos, edit these lines (black and white images in assets/create/).
+          --><span class="mask" aria-hidden="true" style="--img:url(/assets/create/camera.jpg)">create.</span><span class="mask" aria-hidden="true" style="--img:url(/assets/create/snow.jpg)">create.</span><span class="mask" aria-hidden="true" style="--img:url(/assets/create/lantern.jpg)">create.</span></span>
         </p>
         <p class="g g-what">
           <span class="t-m q beat rv" data-in=".56" data-out=".76" data-fx="up" style="--i:5">From</span>
@@ -133,6 +136,8 @@
       return { el, a: +el.dataset.in, b: el.dataset.out ? +el.dataset.out : 2, fx: el.dataset.fx };
     });
     const bar = $('.scrub i', story);
+    // the photos inside CREATE: they take over one by one between these two points in the scroll
+    const masks = $$('.mask', story), M0 = 0.355, M1 = 0.56;
     const clamp = v => Math.max(0, Math.min(1, v));
     const ease = t => 1 - Math.pow(1 - t, 3);
     const FADE = 0.035;
@@ -145,6 +150,11 @@
       const lead = innerHeight * 0.8;
       const p = clamp((lead - r.top) / (r.height - innerHeight + lead));
       bar.style.transform = `scaleX(${p})`;
+      const q = clamp((p - M0) / (M1 - M0));
+      masks.forEach((m, i) => {
+        m.style.opacity = clamp((q - i / masks.length) / 0.08);
+        m.style.backgroundPosition = `50% ${20 + q * 50}%`;
+      });
       beats.forEach(({ el, a, b, fx }) => {
         const tin = ease(clamp((p - a) / FADE));      // 0 before it arrives, 1 once it is in
         const tout = ease(clamp((p - b) / FADE));     // 0 until it starts to leave, 1 once gone
