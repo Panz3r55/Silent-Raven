@@ -1,8 +1,8 @@
 # Silent Raven Agency website
 
-Site for Silent Raven Agency, a studio that builds websites, brand identities, photography and SEO for local businesses. AI drafts fast. People make it yours.
+Site for Silent Raven Agency, a studio that builds websites, brand identities, photography, SEO and AI solutions for local businesses. AI drafts fast. People make it yours.
 
-The home page tells the story. The four services are told as chapters, each with its own page that shows the work.
+The home page tells the story. The five services are told as chapters, each with its own page that shows the work.
 
 Live at https://silent-raven.vercel.app
 
@@ -16,7 +16,7 @@ Live at https://silent-raven.vercel.app
 | `assets/hero-ending.jpg` | The sharp final frame. Also used in the Proof section and for link previews |
 | `assets/hero-mobile.jpg` | The tall still image phones get instead of the video |
 | `assets/raven-mask.png` | The raven's outline. It makes the big wordmark turn from solid to outlined where it crosses the bird |
-| `services/<chapter>/index.html` | The four chapter pages: `web-development`, `brand-identity`, `photography`, `seo` |
+| `services/<chapter>/index.html` | The five chapter pages: `web-development`, `brand-identity`, `photography`, `seo`, `ai-solutions` |
 | `assets/service.css` | Shared styles for the chapter pages |
 | `sitemap.xml`, `robots.txt` | Help search engines find every page |
 
@@ -34,7 +34,7 @@ No build step, no framework. Open `index.html` through any static host. Opening 
 1. Hero: the wordmark, four short lines in the lower left, then the headline and the call to action
 2. The usual story: three common complaints, each answered
 3. How it works
-4. The work: four chapters, each linking to its own page
+4. The work: five chapters, each linking to its own page
 5. Process, with a press-and-hold button that clears the fog off the five steps
 6. Proof
 7. Questions
