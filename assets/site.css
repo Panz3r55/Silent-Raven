@@ -118,7 +118,7 @@ a:hover .arrow,button:hover .arrow{transform:translateX(5px)}
 
 /* brands I have worked with: a still logo wall by default, scroll-played when the script adds .is-scrub */
 .brands{background:var(--bg);padding:clamp(80px,14vh,160px) 0}
-.b-h{margin:0 0 clamp(36px,7vh,80px);font-size:clamp(44px,7.4vw,128px);line-height:.95;text-align:center}
+.b-h{margin:0 0 clamp(32px,6vh,72px);font-size:clamp(40px,5.8vw,104px);line-height:.95;text-align:center}
 .logos{list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;justify-content:center;max-width:1180px;row-gap:clamp(28px,6vh,64px)}
 .logos li{flex:0 0 25%;display:grid;place-items:center;min-height:clamp(70px,11vw,150px);padding:0 clamp(10px,2vw,28px)}
 .logos img{display:block;width:calc(var(--w) * clamp(70px,8.2vw,136px));max-width:100%;height:auto}
