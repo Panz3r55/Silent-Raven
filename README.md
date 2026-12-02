@@ -50,7 +50,7 @@ The work section follows the logos. Websites: HARP Rescue, Burke Bryant and King
 
 ## Process
 
-After the work, "How we'd work together." shows four steps (01 Talk, 02 Plan, 03 Create, 04 Launch) with big Anton numbers. As the section scrolls up a line draws across (down, on phones) and each step fills in from grey to black in turn; with reduced motion they all show filled in. Classes are `p-steps` / `p-step` so they don't clash with the older `.steps` styles the service pages use.
+After the work, "How we'd work together." shows four steps (01 Talk, 02 Plan, 03 Create, 04 Launch) with big Anton numbers. As the section scrolls up a line draws across (down, on phones) and each step fills in from grey to black in turn; with reduced motion they all show filled in. Under the steps, a "Your site. Your rules." callout says every website includes an advanced CMS. Classes are `p-steps` / `p-step` so they don't clash with the older `.steps` styles the service pages use.
 
 ## Contact page
 
