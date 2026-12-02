@@ -120,7 +120,7 @@ a:hover .arrow,button:hover .arrow{transform:translateX(5px)}
 .brands{background:var(--bg);padding:clamp(80px,14vh,160px) 0}
 .b-h{margin:0 0 clamp(32px,6vh,72px);font-size:clamp(40px,5.8vw,104px);line-height:.95;text-align:center}
 .logos{list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;justify-content:center;max-width:1180px;row-gap:clamp(28px,6vh,64px)}
-.logos li{flex:0 0 20%;display:grid;place-items:center;min-height:clamp(70px,11vw,150px);padding:0 clamp(10px,2vw,28px)}
+.logos li{flex:0 0 16.666%;display:grid;place-items:center;min-height:clamp(70px,11vw,150px);padding:0 clamp(8px,1.4vw,22px)}
 .logos img{display:block;width:calc(var(--w) * clamp(62px,7vw,120px));max-width:100%;height:auto}
 .brands.is-scrub{height:260vh;padding:0}
 .brands.is-scrub .b-stage{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding-top:72px;overflow:hidden}
@@ -128,8 +128,8 @@ a:hover .arrow,button:hover .arrow{transform:translateX(5px)}
 .brands.is-scrub .b-h{clip-path:inset(0 100% 0 0);will-change:clip-path,transform}
 .brands.is-scrub .logos li{opacity:0;will-change:transform,opacity}
 @media (max-width:700px){
-  .logos li{flex-basis:50%;padding:0 10px}
-  .logos img{width:calc(var(--w) * 17vw)}
+  .logos li{flex-basis:33.333%;padding:0 8px;min-height:72px}
+  .logos img{width:calc(var(--w) * 13vw)}
   .brands.is-scrub{height:240vh}
 }
 
