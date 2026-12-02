@@ -27,15 +27,7 @@ No build step, no framework. Any static host works. Pages use root paths like `/
 
 ## Home page sections
 
-1. Hero: the full-width photo and the wordmark, nothing else
-2. Ribbons
-3. Statement, the one-line offer and two buttons
-4. The work: five chapters, each linking to its own page
-5. Approach
-6. Process
-7. Proof
-8. Questions
-9. Contact form
+The home page is being rebuilt section by section. Right now it is the top menu, the hero, and one empty white section (`#next`) waiting for its design. The old sections below the hero (ribbons, chapters, approach, process, proof, FAQ, contact form), the spinning badge and the footer were removed and can be brought back from git history.
 
 ## Chapter pages
 
