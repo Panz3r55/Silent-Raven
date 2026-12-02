@@ -1,13 +1,13 @@
 /* Bryant Creative: one stylesheet for every page.
    White page, black type, Bebas Neue headlines, a typewriter face for small labels,
-   and one loud yellow used only for fun moments. */
+   and one medium grey for accents. The palette is white, black and medium grey only. */
 :root{
   --bg:#FFFFFF;
   --fg:#0A0A0A;
   --muted:#6A6A6A;
   --line:rgba(10,10,10,.14);
   --line-strong:rgba(10,10,10,.9);
-  --pop:#FFE14A;
+  --pop:#9A9A9A;
   --pad:clamp(20px,4.2vw,64px);
   --max:1400px;
   --ease:cubic-bezier(.2,.75,.2,1);
