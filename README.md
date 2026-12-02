@@ -31,7 +31,7 @@ The home page is being rebuilt section by section. Right now it is the top menu,
 
 The about section plays like a short film as you scroll. It pins to the screen and the scroll position drives the lines in and out (slide, wipe and zoom), in four beats: the roles, CREATE., the services, and the sign-off. Scrolling back up plays it in reverse. Each line's `data-in` and `data-out` set where in the scroll (0 to 1) it arrives and leaves. While CREATE. fills the screen, Burke's black and white portrait shows through the letters, framed on her eyes (`assets/create/pixie-right.jpg`). With reduced motion turned on, it shows as a still type poster instead. The old sections below the hero (ribbons, chapters, approach, process, proof, FAQ, contact form), the spinning badge and the footer were removed and can be brought back from git history.
 
-After the story, a "A few brands I've worked with that you might recognize." section pins for a moment: the heading wipes in and the client logos rise in one by one as you scroll (Adventure Wagon, Fishpeople, Macy's, OROX, Portland Gear, Red Bull, Snow Peak, Peter Coppola, RAC). The logos live in `assets/brands/`, recolored to one black ink and trimmed, and each one's `--w` sets its width so they carry the same visual weight.
+After the story, a "A few brands I've worked with that you might recognize." section pins for a moment: the heading wipes in and the client logos rise in one by one as you scroll (Adventure Wagon, Fishpeople, Macy's, OROX, Portland Gear, Red Bull, Snow Peak, Peter Coppola, RAC, LA Fashion Week). The logos live in `assets/brands/`, recolored to one black ink and trimmed, and each one's `--w` sets its width so they carry the same visual weight.
 
 ## Chapter pages
 
@@ -44,3 +44,6 @@ Each chapter page has a header with chapter dots, its own pair of ribbons, the w
 - If the site moves to a custom domain, update the canonical and `og:` URLs marked `DEPLOY STEP` on every page, plus `sitemap.xml` and `robots.txt`.
 
 The Silent Raven version of the site (the raven video hero) is in this repository's history.
+
+
+The work section follows the logos. Websites: HARP Rescue, Burke Bryant and Kingsley Kennels are stacked cards; each slides up over the last and pins while its browser frame settles from a 3D tilt to flat and the site scrolls inside it, next to a phone view. The screenshots are in `assets/work/` (desktop and phone per site); there are no links to the live sites yet. Photography: a black and white grid that opens full screen; the six tiles are placeholders until the photos arrive (see the PLACEHOLDER comments in index.html).
