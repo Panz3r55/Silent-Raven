@@ -27,7 +27,7 @@ No build step, no framework. Any static host works. Pages use root paths like `/
 
 ## Home page sections
 
-The home page is being rebuilt section by section. Right now it is the top menu, the hero, and one empty white section (`#next`) waiting for its design. The old sections below the hero (ribbons, chapters, approach, process, proof, FAQ, contact form), the spinning badge and the footer were removed and can be brought back from git history.
+The home page is being rebuilt section by section. Right now it is the top menu, the hero, and the about section (`#about`): Burke's own words set in the hero's Anton, with each line sized by how loud it should be. CREATE. is the biggest, the three roles come next, and the connecting words are in medium grey. The old sections below the hero (ribbons, chapters, approach, process, proof, FAQ, contact form), the spinning badge and the footer were removed and can be brought back from git history.
 
 ## Chapter pages
 
