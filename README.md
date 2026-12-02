@@ -47,3 +47,9 @@ The Silent Raven version of the site (the raven video hero) is in this repositor
 
 
 The work section follows the logos. Websites: HARP Rescue, Burke Bryant and Kingsley Kennels are stacked cards; each slides up over the last and pins while its browser frame settles from a 3D tilt to flat and the site scrolls inside it, next to a phone view. The screenshots are in `assets/work/` (desktop and phone per site); there are no links to the live sites yet. Photography: nine photos in `assets/work/photo-*.jpg`, shown as a black and white grid (tall and wide tiles via the `tall` / `wide` classes on the `li`). A tile blooms to full color on hover, or as it crosses the middle of a touch screen, and opens full screen in color with arrow-key navigation.
+
+## Contact page
+
+`/contact/` has a numbered form: name, email, a "What's it about?" dropdown (General inquiry, Web development, UX development, AI integration, AI enhancement, Brand development, Photography) and a message. The header's Contact link and every "Get a quote" button on the service pages point here, and `?topic=` picks the dropdown option (for example `/contact/?topic=Photography`).
+
+Messages are sent with [Web3Forms](https://web3forms.com) (free, no server needed). To switch it on, get an access key there for the inbox that should receive messages and paste it into `FORM_KEY` near the top of the script in `contact/index.html`. Until then the form validates but shows "preview mode" instead of sending.

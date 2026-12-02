@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Bryant Creative</title>
+<meta name="description" content="Get in touch with Bryant Creative about web development, UX, AI, brand development or photography.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://silent-raven.vercel.app/contact/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contact Bryant Creative">
+<meta property="og:url" content="https://silent-raven.vercel.app/contact/">
+<meta property="og:image" content="https://silent-raven.vercel.app/assets/hero-camera.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230A0A0A'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Impact,Arial Narrow,sans-serif' font-size='16' fill='%23FFFFFF'%3EBC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Courier+Prime&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="contact-page">
+<a class="skip" href="#main">Skip to content</a>
+
+<p class="strip">Websites, brands, photos, search and AI. Made by a person.</p>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="/"><i aria-hidden="true">BC</i><b>Bryant Creative</b></a>
+    <div class="nav-links nav-solo">
+      <a href="/#work">The work</a>
+      <a href="/contact/" aria-current="page">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+  <!-- the contact page: one big headline and a form. Messages are sent through Web3Forms
+       (see FORM_KEY in the script below); until the key is set, the form runs in preview mode. -->
+  <section class="ct wrap">
+    <div class="ct-head">
+      <p class="label ct-kicker rv">Contact</p>
+      <h1 class="loud ct-h"><span class="ct-l rv" style="--i:1">Let's make</span> <span class="ct-l rv" style="--i:2">something</span> <span class="ct-l q rv" style="--i:3">together.</span></h1>
+      <p class="ct-lede rv" style="--i:4">Tell me a little about what you have in mind and I'll get back to you.</p>
+    </div>
+
+    <div class="ct-body">
+      <form class="ct-form" id="contactForm" novalidate>
+        <label class="ct-field rv" style="--i:2"><span class="ct-n">01</span><span class="ct-k">Your name</span>
+          <input type="text" name="name" autocomplete="name" required placeholder="First and last"></label>
+        <label class="ct-field rv" style="--i:3"><span class="ct-n">02</span><span class="ct-k">Email</span>
+          <input type="email" name="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <label class="ct-field rv" style="--i:4"><span class="ct-n">03</span><span class="ct-k">What's it about?</span>
+          <span class="ct-select">
+            <select name="topic" required>
+              <option value="General inquiry">General inquiry</option>
+              <option value="Web development">Web development</option>
+              <option value="UX development">UX development</option>
+              <option value="AI integration">AI integration</option>
+              <option value="AI enhancement">AI enhancement</option>
+              <option value="Brand development">Brand development</option>
+              <option value="Photography">Photography</option>
+            </select>
+          </span></label>
+        <label class="ct-field rv" style="--i:5"><span class="ct-n">04</span><span class="ct-k">Message</span>
+          <textarea name="message" rows="5" required placeholder="What are you working on?"></textarea></label>
+        <!-- spam trap: real people never see or fill this -->
+        <input class="ct-trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="ct-send rv" style="--i:6">
+          <button class="btn ct-btn" type="submit">Send message <span class="arrow" aria-hidden="true">&rarr;</span></button>
+          <p class="ct-note" id="formNote" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <div class="ct-thanks" id="thanks" tabindex="-1" hidden>
+        <p class="loud ct-thanks-h">Thank <span class="q">you.</span></p>
+        <p class="ct-lede">Your message is on its way. I'll be in touch soon.</p>
+        <a class="btn btn-ghost" href="/#work">Back to the work</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  /* Paste the Web3Forms access key here (free at web3forms.com: enter the inbox that should
+     receive messages and the key arrives by email). It is safe to have in public code. */
+  const FORM_KEY = '';
+
+  const $ = (s, r = document) => r.querySelector(s);
+  document.documentElement.classList.remove('no-js');
+
+  // fade the headline and fields in
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  // service pages link here as /contact/?topic=<option>, so the right choice is already picked
+  const form = $('#contactForm'), note = $('#formNote'), thanks = $('#thanks'), btn = $('.ct-btn', form);
+  const pick = new URLSearchParams(location.search).get('topic');
+  if (pick) { const o = [...form.topic.options].find(o => o.value.toLowerCase() === pick.toLowerCase()); if (o) form.topic.value = o.value; }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    note.textContent = '';
+    const bad = [...form.querySelectorAll('[required]')].find(f => !f.value.trim() || (f.type === 'email' && !f.checkValidity()));
+    form.querySelectorAll('.ct-field').forEach(l => l.classList.remove('is-bad'));
+    if (bad) {
+      bad.closest('.ct-field').classList.add('is-bad');
+      note.textContent = bad.type === 'email' && bad.value.trim() ? 'That email address doesn\'t look right.' : 'Please fill in every field.';
+      bad.focus();
+      return;
+    }
+    if (form.botcheck.checked) return;
+    if (!FORM_KEY) { note.textContent = 'The form is in preview mode, so this message wasn\'t sent yet.'; return; }
+    btn.disabled = true; btn.firstChild.textContent = 'Sending… ';
+    try {
+      const data = Object.fromEntries(new FormData(form));
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...data, access_key: FORM_KEY, subject: `New message: ${data.topic}`, from_name: 'Bryant Creative website', replyto: data.email })
+      });
+      const out = await res.json();
+      if (!out.success) throw new Error(out.message);
+      form.hidden = true; thanks.hidden = false; thanks.focus();
+    } catch (err) {
+      note.textContent = 'Something went wrong and the message wasn\'t sent. Please try again in a moment.';
+    } finally {
+      btn.disabled = false; btn.firstChild.textContent = 'Send message ';
+    }
+  });
+})();
+</script>
+</body>
+</html>
