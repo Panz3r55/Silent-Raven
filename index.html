@@ -106,7 +106,7 @@
   <!-- the work. Websites: each site is a card that slides up over the last one and pins; while it is
        pinned the browser frame settles from a 3D tilt to flat and the site scrolls inside it, with a
        phone beside it. Screenshots live in assets/work/ (no links to the live sites yet, per Burke).
-       Photography: a black and white grid that opens full screen; tiles marked PLACEHOLDER wait on photos. -->
+       Photography: a black and white grid that blooms to color on hover (or as each photo crosses the middle of a touch screen) and opens full screen in color. Photos live in assets/work/photo-*.jpg. -->
   <section class="work" id="work" aria-labelledby="work-h">
     <div class="wrap w-intro">
       <h2 class="loud w-h rv" id="work-h">The <span class="q">work.</span></h2>
@@ -172,29 +172,32 @@
     <div class="wrap w-part">
       <h3 class="loud w-sub rv"><span class="q">02 /</span> Photography</h3>
       <ul class="photos" role="list">
-          <li><button class="tile rv" type="button" style="--i:0" aria-label="Open photo 1">
-            <!-- PLACEHOLDER: replace the span with <img src="/assets/work/photo-1.jpg" alt="..."> -->
-            <span class="ph-label">Photo 1</span>
+          <li class="tall"><button class="tile rv" type="button" style="--i:0" aria-label="Open photo: Couple in a dark studio portrait, her leather bag over his shoulder">
+            <img src="/assets/work/photo-couple-studio.jpg" alt="Couple in a dark studio portrait, her leather bag over his shoulder" width="1020" height="1474" loading="lazy" decoding="async">
           </button></li>
-          <li><button class="tile rv" type="button" style="--i:1" aria-label="Open photo 2">
-            <!-- PLACEHOLDER: replace the span with <img src="/assets/work/photo-2.jpg" alt="..."> -->
-            <span class="ph-label">Photo 2</span>
+          <li><button class="tile rv" type="button" style="--i:1" aria-label="Open photo: Two men in tailored suits and bow ties on a wooden patio">
+            <img src="/assets/work/photo-suits-patio.jpg" alt="Two men in tailored suits and bow ties on a wooden patio" width="1600" height="1492" loading="lazy" decoding="async">
           </button></li>
-          <li><button class="tile rv" type="button" style="--i:2" aria-label="Open photo 3">
-            <!-- PLACEHOLDER: replace the span with <img src="/assets/work/photo-3.jpg" alt="..."> -->
-            <span class="ph-label">Photo 3</span>
+          <li><button class="tile rv" type="button" style="--i:2" aria-label="Open photo: Big Wave Riders swimwear ad, model on driftwood">
+            <img src="/assets/work/photo-big-wave-riders.jpg" alt="Big Wave Riders swimwear ad, model on driftwood" width="1600" height="1598" loading="lazy" decoding="async">
           </button></li>
-          <li><button class="tile rv" type="button" style="--i:0" aria-label="Open photo 4">
-            <!-- PLACEHOLDER: replace the span with <img src="/assets/work/photo-4.jpg" alt="..."> -->
-            <span class="ph-label">Photo 4</span>
+          <li><button class="tile rv" type="button" style="--i:0" aria-label="Open photo: Macy's ad, smiling model in a strapless dress on polka dots">
+            <img style="object-position:50% 0" src="/assets/work/photo-macys-polka.jpg" alt="Macy's ad, smiling model in a strapless dress on polka dots" width="1600" height="1595" loading="lazy" decoding="async">
           </button></li>
-          <li><button class="tile rv" type="button" style="--i:1" aria-label="Open photo 5">
-            <!-- PLACEHOLDER: replace the span with <img src="/assets/work/photo-5.jpg" alt="..."> -->
-            <span class="ph-label">Photo 5</span>
+          <li><button class="tile rv" type="button" style="--i:1" aria-label="Open photo: Woman in a puffer jacket with a purple bag in a snowy forest">
+            <img src="/assets/work/photo-snow-bag.jpg" alt="Woman in a puffer jacket with a purple bag in a snowy forest" width="1595" height="1600" loading="lazy" decoding="async">
           </button></li>
-          <li><button class="tile rv" type="button" style="--i:2" aria-label="Open photo 6">
-            <!-- PLACEHOLDER: replace the span with <img src="/assets/work/photo-6.jpg" alt="..."> -->
-            <span class="ph-label">Photo 6</span>
+          <li class="wide"><button class="tile rv" type="button" style="--i:2" aria-label="Open photo: Adventure Wagon ad, camper van with a modular interior in the forest">
+            <img src="/assets/work/photo-adventure-wagon-2.jpg" alt="Adventure Wagon ad, camper van with a modular interior in the forest" width="1600" height="722" loading="lazy" decoding="async">
+          </button></li>
+          <li class="tall"><button class="tile rv" type="button" style="--i:0" aria-label="Open photo: Man with a leather backpack, shot through a window">
+            <img src="/assets/work/photo-backpack-window.jpg" alt="Man with a leather backpack, shot through a window" width="1068" height="1600" loading="lazy" decoding="async">
+          </button></li>
+          <li><button class="tile rv" type="button" style="--i:1" aria-label="Open photo: Model with a purple umbrella and rubber boots by a lake">
+            <img style="object-position:50% 0" src="/assets/work/photo-umbrella-lake.jpg" alt="Model with a purple umbrella and rubber boots by a lake" width="1281" height="1600" loading="lazy" decoding="async">
+          </button></li>
+          <li><button class="tile rv" type="button" style="--i:2" aria-label="Open photo: Macy's summer ad for Lily White, two models">
+            <img src="/assets/work/photo-macys-summer.jpg" alt="Macy's summer ad for Lily White, two models" width="1600" height="1527" loading="lazy" decoding="async">
           </button></li>
       </ul>
     </div>
@@ -391,6 +394,12 @@
     const open = i => { opener = tiles[i]; show(i); lb.hidden = false; document.body.classList.add('lb-open'); $('.lb-x', lb).focus(); };
     const close = () => { lb.hidden = true; document.body.classList.remove('lb-open'); if (opener) opener.focus(); };
     tiles.forEach((t, i) => t.addEventListener('click', () => open(i)));
+    /* no hover on touch screens: each photo blooms to color while it crosses the middle of the screen */
+    if (matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('is-color', e.isIntersecting)),
+        { rootMargin: '-38% 0px -38% 0px' });
+      tiles.forEach(t => io.observe(t));
+    }
     $('.lb-x', lb).addEventListener('click', close);
     $('.lb-prev', lb).addEventListener('click', () => show(at - 1));
     $('.lb-next', lb).addEventListener('click', () => show(at + 1));
