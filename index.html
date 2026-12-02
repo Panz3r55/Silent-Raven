@@ -12,8 +12,8 @@
 <meta property="og:title" content="Bryant Creative">
 <meta property="og:description" content="Websites, brand identity, photography, SEO and AI solutions for local businesses. AI drafts fast. People make it yours.">
 <meta property="og:url" content="https://silent-raven.vercel.app/">
-<meta property="og:image" content="https://silent-raven.vercel.app/assets/hero.jpg">
-<link rel="preload" as="image" href="/assets/hero.jpg" imagesrcset="/assets/hero-900.jpg 900w, /assets/hero.jpg 1254w" imagesizes="100vw">
+<meta property="og:image" content="https://silent-raven.vercel.app/assets/hero-camera.jpg">
+<link rel="preload" as="image" href="/assets/hero-camera.jpg" imagesrcset="/assets/hero-camera-900.jpg 900w, /assets/hero-camera.jpg 1254w" imagesizes="100vw">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230A0A0A'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Impact,Arial Narrow,sans-serif' font-size='16' fill='%23FFFFFF'%3EBC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,7 +42,7 @@
 
   <header class="hero">
     <h1 class="sr-only">Bryant Creative: websites, brands, photography, search and AI for local businesses</h1>
-    <img class="hero-bg" src="/assets/hero.jpg" srcset="/assets/hero-900.jpg 900w, /assets/hero.jpg 1254w" sizes="100vw" width="1254" height="1254" alt="A woman playfully biting a vintage camera, in black and white, photographed by Burke Bryant." fetchpriority="high">
+    <img class="hero-bg" src="/assets/hero-camera.jpg" srcset="/assets/hero-camera-900.jpg 900w, /assets/hero-camera.jpg 1254w" sizes="100vw" width="1254" height="1254" alt="A woman playfully biting a vintage camera, in black and white, photographed by Burke Bryant." fetchpriority="high">
     <p class="hero-mark" aria-hidden="true"><span>Bryant</span><span>Creative</span></p>
     <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
     <div class="flash" aria-hidden="true"></div>
@@ -62,9 +62,9 @@
         </p>
         <p class="g g-create">
           <span class="t-xl beat rv" data-in=".32" data-out=".54" data-fx="zoom" style="--i:4">create.<!--
-            Burke's photos show through the letters while CREATE fills the screen, one after another as you scroll.
-            To change or add photos, edit these lines (black and white images in assets/create/).
-          --><span class="mask" aria-hidden="true" style="--img:url(/assets/create/pool.jpg)">create.</span><span class="mask" aria-hidden="true" style="--img:url(/assets/create/camera.jpg)">create.</span><span class="mask" aria-hidden="true" style="--img:url(/assets/create/snow.jpg)">create.</span><span class="mask" aria-hidden="true" style="--img:url(/assets/create/lantern.jpg)">create.</span></span>
+            Burke's pool photo shows through the letters while CREATE fills the screen.
+            To change or add photos, add another .mask line (images live in assets/create/).
+          --><span class="mask" aria-hidden="true" style="--img:url(/assets/create/pool.jpg)">create.</span></span>
         </p>
         <p class="g g-what">
           <span class="t-m q beat rv" data-in=".56" data-out=".76" data-fx="up" style="--i:5">From</span>
@@ -138,6 +138,7 @@
     const bar = $('.scrub i', story);
     // the photos inside CREATE: they take over one by one between these two points in the scroll
     const masks = $$('.mask', story), M0 = 0.355, M1 = 0.56;
+    const createWord = $('.g-create .beat', story);
     const clamp = v => Math.max(0, Math.min(1, v));
     const ease = t => 1 - Math.pow(1 - t, 3);
     const FADE = 0.035;
@@ -151,6 +152,8 @@
       const p = clamp((lead - r.top) / (r.height - innerHeight + lead));
       bar.style.transform = `scaleX(${p})`;
       const q = clamp((p - M0) / (M1 - M0));
+      // the solid black word fades out as the photo comes in, so no black edge shows around the letters
+      if (masks.length) createWord.style.color = `rgba(10,10,10,${1 - clamp(q / 0.08)})`;
       masks.forEach((m, i) => {
         m.style.opacity = clamp((q - i / masks.length) / 0.08);
         m.style.backgroundPosition = `50% ${20 + q * 50}%`;
