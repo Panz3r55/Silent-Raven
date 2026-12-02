@@ -64,7 +64,7 @@
           <span class="t-xl beat rv" data-in=".32" data-out=".54" data-fx="zoom" style="--i:4">create.<!--
             Burke's pool photo shows through the letters while CREATE fills the screen.
             To change or add photos, add another .mask line (images live in assets/create/).
-          --><span class="mask" aria-hidden="true" style="--img:url(/assets/create/pool.jpg)">create.</span></span>
+          --><span class="mask" aria-hidden="true" style="--img:url(/assets/create/pool-closeup.jpg)">create.</span></span>
         </p>
         <p class="g g-what">
           <span class="t-m q beat rv" data-in=".56" data-out=".76" data-fx="up" style="--i:5">From</span>
@@ -156,7 +156,7 @@
       if (masks.length) createWord.style.color = `rgba(10,10,10,${1 - clamp(q / 0.08)})`;
       masks.forEach((m, i) => {
         m.style.opacity = clamp((q - i / masks.length) / 0.08);
-        m.style.backgroundPosition = `50% ${20 + q * 50}%`;
+        m.style.backgroundPosition = `50% ${q * 35}%`;
       });
       beats.forEach(({ el, a, b, fx }) => {
         const tin = ease(clamp((p - a) / FADE));      // 0 before it arrives, 1 once it is in

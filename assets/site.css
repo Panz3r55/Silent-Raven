@@ -102,7 +102,7 @@ a:hover .arrow,button:hover .arrow{transform:translateX(5px)}
 .scrub{display:none}
 .loud .mask{display:none}
 .is-scrub .g-create .beat{position:relative}
-.is-scrub .mask{display:block;position:absolute;inset:0;opacity:0;color:transparent;background-image:var(--img);background-size:cover;background-position:50% 20%;-webkit-background-clip:text;background-clip:text}
+.is-scrub .mask{display:block;position:absolute;inset:0;opacity:0;color:transparent;background-image:var(--img);background-size:cover;background-position:50% 0%;-webkit-background-clip:text;background-clip:text}
 
 .story.is-scrub{height:720vh;padding:0}
 .is-scrub .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
