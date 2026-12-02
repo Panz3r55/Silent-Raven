@@ -55,7 +55,7 @@
     <div class="stage">
       <div class="wrap loud">
         <p class="g g-roles">
-          <span class="t-l beat rv" data-in=".02" data-out=".30" data-fx="up">Former creative agency owner,</span>
+          <span class="t-l beat rv" data-in="0" data-out=".30" data-fx="up">Former creative agency owner,</span>
           <span class="t-l beat rv" data-in=".08" data-out=".30" data-fx="left" style="--i:1">professional photographer,</span>
           <span class="t-l beat rv" data-in=".14" data-out=".30" data-fx="right" style="--i:2">and computer science grad</span>
           <span class="t-s q beat rv" data-in=".21" data-out=".30" data-fx="wipe" style="--i:3">who went solo to do what he loves:</span>
@@ -140,7 +140,10 @@
     const render = () => {
       ticking = false;
       const r = story.getBoundingClientRect();
-      const p = clamp(-r.top / (r.height - innerHeight));
+      // the story starts while the section is still rising into view under the hero,
+      // so the first line is already arriving as the photo scrolls away
+      const lead = innerHeight * 0.8;
+      const p = clamp((lead - r.top) / (r.height - innerHeight + lead));
       bar.style.transform = `scaleX(${p})`;
       beats.forEach(({ el, a, b, fx }) => {
         const tin = ease(clamp((p - a) / FADE));      // 0 before it arrives, 1 once it is in
