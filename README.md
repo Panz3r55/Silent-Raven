@@ -1,6 +1,8 @@
 # Silent Raven Agency website
 
-One-page site for Silent Raven Agency, a studio that builds custom websites for local businesses. AI drafts them fast. People make them yours.
+Site for Silent Raven Agency, a studio that builds websites, brand identities, photography and SEO for local businesses. AI drafts fast. People make it yours.
+
+The home page tells the story. The four services are told as chapters, each with its own page that shows the work.
 
 Live at https://silent-raven.vercel.app
 
@@ -14,6 +16,9 @@ Live at https://silent-raven.vercel.app
 | `assets/hero-ending.jpg` | The sharp final frame. Also used in the Proof section and for link previews |
 | `assets/hero-mobile.jpg` | The tall still image phones get instead of the video |
 | `assets/raven-mask.png` | The raven's outline. It makes the big wordmark turn from solid to outlined where it crosses the bird |
+| `services/<chapter>/index.html` | The four chapter pages: `web-development`, `brand-identity`, `photography`, `seo` |
+| `assets/service.css` | Shared styles for the chapter pages |
+| `sitemap.xml`, `robots.txt` | Help search engines find every page |
 
 No build step, no framework. Open `index.html` through any static host. Opening the file directly from disk shows the still-image hero, because browsers block the video loader on `file://` addresses.
 
@@ -29,13 +34,19 @@ No build step, no framework. Open `index.html` through any static host. Opening 
 1. Hero: the wordmark, four short lines in the lower left, then the headline and the call to action
 2. The usual story: three common complaints, each answered
 3. How it works
-4. Services
+4. The work: four chapters, each linking to its own page
 5. Process, with a press-and-hold button that clears the fog off the five steps
 6. Proof
 7. Questions
 8. Contact form
 
+## Chapter pages
+
+Each chapter page has a header, the work (case studies or a photo gallery), what is included, the steps, two questions, a call to action and links to the previous and next chapter. Every "Get a quote" button links to `/?service=<chapter>#contact`, which opens the home page form with that service already chosen.
+
 ## Still to do
+
+- **Fill the portfolio slots.** Each chapter page has placeholder projects, shown in blue brackets and marked in the code with `PORTFOLIO SLOT` comments. Swap in real project names, images (put them in `assets/work/`) and the three story beats: the fog, what we did, out of the fog.
 
 - **Connect the contact form to an inbox.** It is in preview mode and sends nothing. The thank-you message says so.
 - Add client projects and reviews to the Proof section as they launch.
