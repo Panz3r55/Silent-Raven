@@ -117,7 +117,7 @@
       });
       const out = await res.json();
       if (!out.success) throw new Error(out.message);
-      form.hidden = true; thanks.hidden = false; thanks.focus();
+      form.hidden = true; thanks.hidden = false; thanks.focus({ preventScroll: true }); thanks.scrollIntoView({ block: 'center', behavior: 'smooth' });
     } catch (err) {
       note.textContent = 'Something went wrong and the message wasn\'t sent. Please try again in a moment.';
     } finally {
