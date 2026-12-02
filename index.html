@@ -44,6 +44,8 @@
     <h1 class="sr-only">Bryant Creative: websites, brands, photography, search and AI for local businesses</h1>
     <img class="hero-bg" src="/assets/hero.jpg" srcset="/assets/hero-900.jpg 900w, /assets/hero.jpg 1254w" sizes="100vw" width="1254" height="1254" alt="A woman playfully biting a vintage camera, in black and white, photographed by Burke Bryant." fetchpriority="high">
     <p class="hero-mark" aria-hidden="true"><span>Bryant</span><span>Creative</span></p>
+    <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+    <div class="flash" aria-hidden="true"></div>
   </header>
 
   <div class="ribbons" aria-hidden="true">
@@ -240,6 +242,41 @@
   addEventListener('resize', fitMark, { passive: true });
   if (document.fonts) document.fonts.ready.then(fitMark);
   addEventListener('load', fitMark);
+
+  /* the hero as a viewfinder (mouse only): the cursor becomes focus brackets,
+     a click takes a "shot" with a white flash, and the photo and the name
+     drift at different speeds as the mouse moves */
+  const hero = $('.hero');
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (hero && finePointer) {
+    const vf = $('.vf', hero), flash = $('.flash', hero), bg = $('.hero-bg', hero), mark = $('.hero-mark', hero);
+    hero.classList.add('viewfinder');
+    let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+    const tick = () => {
+      x += (tx - x) * 0.08; y += (ty - y) * 0.08;
+      bg.style.translate = `${(-x * 18).toFixed(2)}px ${(-y * 12).toFixed(2)}px`;
+      mark.style.translate = `${(x * 34).toFixed(2)}px ${(y * 14).toFixed(2)}px`;
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.001 ? requestAnimationFrame(tick) : 0;
+    };
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect();
+      vf.style.transform = `translate(${e.clientX - r.left}px, ${e.clientY - r.top}px)`;
+      hero.classList.add('vf-on');
+      if (calm) return;
+      tx = (e.clientX - r.left) / r.width - 0.5; ty = (e.clientY - r.top) / r.height - 0.5;
+      if (!raf) raf = requestAnimationFrame(tick);
+    });
+    hero.addEventListener('pointerleave', () => {
+      hero.classList.remove('vf-on'); tx = 0; ty = 0;
+      if (!calm && !raf) raf = requestAnimationFrame(tick);
+    });
+    hero.addEventListener('pointerdown', () => {
+      vf.classList.remove('snap'); void vf.offsetWidth; vf.classList.add('snap');
+      if (calm) return;
+      flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go');
+    });
+  }
 
   /* the spinning badge steps aside once you reach the form */
   const badge = $('.badge');
