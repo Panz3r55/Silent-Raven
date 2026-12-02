@@ -20,15 +20,15 @@ No build step, no framework. Any static host works. Pages use root paths like `/
 ## Design
 
 - **Colors:** a white page with black type. One loud yellow `#FFE14A` is saved for fun moments: the second ribbon, highlights, hover states and the spinning badge. All colors are CSS variables at the top of `assets/site.css`.
-- **Fonts (Google Fonts):** Bebas Neue for the wordmark and every headline, Courier Prime for small typewriter labels and buttons, Inter for body text.
-- **Hero:** BRYANT CREATIVE in Bebas Neue inside photographer's crop marks, with a black chip between the words that flips through Web, Brand, Photo, SEO and AI.
+- **Fonts (Google Fonts):** Anton for the hero wordmark, Bebas Neue for every headline, Courier Prime for small typewriter labels and buttons, Inter for body text.
+- **Hero:** Burke's photo (`assets/hero.jpg`) centered, with BRYANT CREATIVE in Anton set edge to edge across it. The letters are black on the white page and turn white where they cross the photo. Replace `assets/hero.jpg` with a larger file of the same photo (at least 1600x2400) for a sharper result.
 - **Fun bits:** two tilted ribbons that scroll in opposite directions, chapter names that tilt and highlight on hover, sticker cards, a spinning "Book a free call" badge, and pop-up shadows on buttons. Everything holds still for visitors who turn off motion.
 
 ## Home page sections
 
-1. Hero: the wordmark, the one-line offer and two buttons
+1. Hero: the photo and the wordmark, nothing else
 2. Ribbons
-3. Statement
+3. Statement, the one-line offer and two buttons
 4. The work: five chapters, each linking to its own page
 5. Approach
 6. Process
