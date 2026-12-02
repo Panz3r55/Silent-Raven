@@ -19,25 +19,26 @@ No build step, no framework. Any static host works. Pages use root paths like `/
 
 ## Design
 
-- **Colors:** black `#0A0A0A` and off-white `#F7F7F5`, with a gray `#9C9C9A` for secondary text. Sections with the `invert` class flip to white. All colors are CSS variables at the top of `assets/site.css`.
-- **Fonts (Google Fonts):** Bebas Neue for every headline and the wordmark, Inter for everything else.
-- **Hero:** BRYANT CREATIVE in Bebas Neue, sized by a small script to fill the page width edge to edge.
-- **Layout:** a 12-column feel with hairline rules, square buttons and numbered sections.
+- **Colors:** a white page with black type. One loud yellow `#FFE14A` is saved for fun moments: the second ribbon, highlights, hover states and the spinning badge. All colors are CSS variables at the top of `assets/site.css`.
+- **Fonts (Google Fonts):** Bebas Neue for the wordmark and every headline, Courier Prime for small typewriter labels and buttons, Inter for body text.
+- **Hero:** BRYANT CREATIVE in Bebas Neue inside photographer's crop marks, with a black chip between the words that flips through Web, Brand, Photo, SEO and AI.
+- **Fun bits:** two tilted ribbons that scroll in opposite directions, chapter names that tilt and highlight on hover, sticker cards, a spinning "Book a free call" badge, and pop-up shadows on buttons. Everything holds still for visitors who turn off motion.
 
 ## Home page sections
 
 1. Hero: the wordmark, the one-line offer and two buttons
-2. Statement
-3. The work: five chapters, each linking to its own page
-4. Approach
-5. Process
-6. Proof
-7. Questions
-8. Contact form
+2. Ribbons
+3. Statement
+4. The work: five chapters, each linking to its own page
+5. Approach
+6. Process
+7. Proof
+8. Questions
+9. Contact form
 
 ## Chapter pages
 
-Each chapter page has a header with a chapter progress bar, the work (case studies or a photo gallery), what is included, the steps, two questions, a call to action and links to the previous and next chapter. Every "Get a quote" button links to `/?service=<chapter>#contact`, which opens the home page form with that service already chosen.
+Each chapter page has a header with chapter dots, its own pair of ribbons, the work (case studies or a photo gallery), what is included, the steps, two questions, a call to action and links to the previous and next chapter. Every "Get a quote" button links to `/?service=<chapter>#contact`, which opens the home page form with that service already chosen.
 
 ## Still to do
 
