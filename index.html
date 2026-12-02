@@ -78,7 +78,6 @@
           <span class="t-m beat rv" data-in=".89" data-fx="up" style="--i:8"><span class="q">and always up for</span> making something cool.</span>
         </p>
       </div>
-      <div class="scrub" aria-hidden="true"><i></i></div>
     </div>
   </section>
 
@@ -154,7 +153,6 @@
       el.classList.toggle('rv', false);
       return { el, a: +el.dataset.in, b: el.dataset.out ? +el.dataset.out : 2, fx: el.dataset.fx };
     });
-    const bar = $('.scrub i', story);
     // the photos inside CREATE: they take over one by one between these two points in the scroll
     const masks = $$('.mask', story), M0 = 0.355, M1 = 0.56;
     const createWord = $('.g-create .beat', story);
@@ -169,7 +167,6 @@
       // so the first line is already arriving as the photo scrolls away
       const lead = innerHeight * 0.8;
       const p = clamp((lead - r.top) / (r.height - innerHeight + lead));
-      bar.style.transform = `scaleX(${p})`;
       const q = clamp((p - M0) / (M1 - M0));
       // the solid black word fades out as the photo comes in, so no black edge shows around the letters
       if (masks.length) createWord.style.color = `rgba(10,10,10,${1 - clamp(q / 0.08)})`;
