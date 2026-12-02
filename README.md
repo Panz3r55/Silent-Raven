@@ -31,6 +31,8 @@ The home page is being rebuilt section by section. Right now it is the top menu,
 
 The about section plays like a short film as you scroll. It pins to the screen and the scroll position drives the lines in and out (slide, wipe and zoom), in four beats: the roles, CREATE., the services, and the sign-off. A thin bar at the bottom shows how far through you are, and scrolling back up plays it in reverse. Each line's `data-in` and `data-out` set where in the scroll (0 to 1) it arrives and leaves. While CREATE. fills the screen, Burke's black and white portrait shows through the letters, framed on her eyes (`assets/create/pixie-right.jpg`). With reduced motion turned on, it shows as a still type poster instead. The old sections below the hero (ribbons, chapters, approach, process, proof, FAQ, contact form), the spinning badge and the footer were removed and can be brought back from git history.
 
+After the story, a "Brands I have worked with" section pins for a moment: the heading wipes in and the client logos rise in one by one as you scroll (Adventure Wagon, Fishpeople, Macy's, OROX, Portland Gear, Red Bull, Snow Peak). The logos live in `assets/brands/`, recolored to one black ink and trimmed, and each one's `--w` sets its width so they carry the same visual weight.
+
 ## Chapter pages
 
 Each chapter page has a header with chapter dots, its own pair of ribbons, the work (case studies or a photo gallery), what is included, the steps, two questions, a call to action and links to the previous and next chapter. Every "Get a quote" button links to `/?service=<chapter>#contact`, which opens the home page form with that service already chosen.
