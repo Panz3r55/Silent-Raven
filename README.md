@@ -61,3 +61,11 @@ Messages are sent with [Web3Forms](https://web3forms.com) (free, no server neede
 ## Footer
 
 Every page ends with the same black footer: a "Let's make something." call to action that links to the contact page, Site links (Home, The work, Contact), an "Elsewhere" column, the copyright (the year updates itself) with a back-to-top link. Social links and direct contact details are placeholders (see the PLACEHOLDER comments in the footer) until Burke picks which to show. The footer markup is repeated in each page's HTML (home, contact, and the unused service pages), so a change needs to be made in each.
+
+## Speed, browsers and SEO
+
+- **Fonts** are self-hosted in `assets/fonts/` (latin subsets of Anton, Inter, Courier Prime and Bebas Neue) and preloaded, with metric-matched fallbacks so text doesn't jump when they load.
+- **Images** are served as WebP: the hero at 640/900/1254 wide, photos at 800 (grid) and 1600 (full screen) wide, plus the screenshots and logos. The original JPG/PNG files stay in the repo as masters. `vercel.json` caches fonts and images for a year, so a changed image needs a new file name.
+- **Safari**: `100vh` fallbacks before every `100svh`, and the CREATE photo uses a plain `url()` unless the browser understands `image-set()`.
+- **SEO**: page titles and descriptions, canonical URLs, Open Graph and Twitter cards with `assets/og-bryant-creative.jpg` (1200x630), ProfessionalService and WebSite structured data (founder Burke Bryant, no address or phone), a favicon set (`favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-192/512.png`, `site.webmanifest`), and a sitemap with only the home and contact pages. The old service pages are marked `noindex`.
+- **Domain**: every canonical, og:url, sitemap and structured-data URL uses `https://silent-raven.vercel.app`. When the site moves to its real domain, search and replace that in `index.html`, `contact/index.html`, `sitemap.xml` and `robots.txt`.
