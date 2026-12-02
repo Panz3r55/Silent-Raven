@@ -21,7 +21,7 @@ No build step, no framework. Any static host works. Pages use root paths like `/
 
 - **Colors:** a white page with black type. One loud yellow `#FFE14A` is saved for fun moments: the second ribbon, highlights, hover states and the spinning badge. All colors are CSS variables at the top of `assets/site.css`.
 - **Fonts (Google Fonts):** Anton for the hero wordmark, Bebas Neue for every headline, Courier Prime for small typewriter labels and buttons, Inter for body text.
-- **Hero:** Burke's black and white portrait of a woman biting a vintage camera fills the hero edge to edge (`assets/hero.jpg`, with a smaller `assets/hero-900.jpg` for phones). BRYANT CREATIVE in white Anton runs the full width across the bottom, on one line on wide screens and two on phones, with the hidden word CREATE (C-R-E-A-T and the last E) as hollow white outlines. The crop keeps her eyes, the bite and the camera in view at every screen size.
+- **Hero:** Burke's black and white portrait of a woman biting a vintage camera fills the hero edge to edge (`assets/hero.jpg`, with a smaller `assets/hero-900.jpg` for phones). BRYANT CREATIVE in white Anton runs the full width across the bottom, on one line on wide screens and two on phones, over a soft dark fade. The crop keeps her eyes, the bite and the camera in view at every screen size.
 - **Fun bits:** two tilted ribbons that scroll in opposite directions, chapter names that tilt and highlight on hover, sticker cards, a spinning "Book a free call" badge, and pop-up shadows on buttons. Everything holds still for visitors who turn off motion.
 
 ## Home page sections
