@@ -52,4 +52,4 @@ The work section follows the logos. Websites: HARP Rescue, Burke Bryant and King
 
 `/contact/` has a numbered form: name, email, a "What's it about?" dropdown (AI transformation, Branding, UX, Custom web applications and development, Photography, General inquiry) and a message. The header's Contact link and every "Get a quote" button on the service pages point here, and `?topic=` picks the dropdown option (for example `/contact/?topic=Photography`).
 
-Messages are sent with [Web3Forms](https://web3forms.com) (free, no server needed). To switch it on, get an access key there for the inbox that should receive messages and paste it into `FORM_KEY` near the top of the script in `contact/index.html`. Until then the form validates but shows "preview mode" instead of sending.
+Messages are sent with [Web3Forms](https://web3forms.com) (free, no server needed). To switch it on, get an access key there for the inbox that should receive messages and paste it into `FORM_KEY` near the top of the script in `contact/index.html`. The key is set, so the form sends for real; with an empty key it falls back to a "preview mode" note.
