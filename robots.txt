@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://silent-raven.vercel.app/sitemap.xml
+Sitemap: https://creative.burkebryant.com/sitemap.xml

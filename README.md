@@ -4,7 +4,7 @@ Site for Bryant Creative, a studio that builds websites, brand identities, photo
 
 The home page tells the story. The five services are told as chapters, each with its own page that shows the work.
 
-Live at https://silent-raven.vercel.app (the repository and Vercel project keep their original names).
+Live at https://creative.burkebryant.com (the repository and Vercel project keep their original name, silent-raven).
 
 ## Files
 
@@ -68,4 +68,4 @@ Every page ends with the same black footer: a "Let's make something." call to ac
 - **Images** are served as WebP: the hero at 640/900/1254 wide, photos at 800 (grid) and 1600 (full screen) wide, plus the screenshots and logos. The original JPG/PNG files stay in the repo as masters. `vercel.json` caches fonts and images for a year, so a changed image needs a new file name.
 - **Safari**: `100vh` fallbacks before every `100svh`, and the CREATE photo uses a plain `url()` unless the browser understands `image-set()`.
 - **SEO**: page titles and descriptions, canonical URLs, Open Graph and Twitter cards with `assets/og-bryant-creative.jpg` (1200x630), ProfessionalService and WebSite structured data (founder Burke Bryant, no address or phone), a favicon set (`favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-192/512.png`, `site.webmanifest`), and a sitemap with only the home and contact pages. The old service pages are marked `noindex`.
-- **Domain**: every canonical, og:url, sitemap and structured-data URL uses `https://silent-raven.vercel.app`. When the site moves to its real domain, search and replace that in `index.html`, `contact/index.html`, `sitemap.xml` and `robots.txt`.
+- **Domain**: every canonical, og:url, sitemap, robots and structured-data URL uses `https://creative.burkebryant.com`. The domain is attached to the Vercel project and serves the production branch.
