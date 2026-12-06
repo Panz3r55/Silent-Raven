@@ -30,7 +30,7 @@
 <link rel="preload" href="/assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/courier-prime-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=20261202d">
+<link rel="stylesheet" href="/assets/site.css?v=20261206a">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://creative.burkebryant.com/#business","name":"Bryant Creative","url":"https://creative.burkebryant.com/","image":"https://creative.burkebryant.com/assets/og-bryant-creative.jpg","logo":"https://creative.burkebryant.com/icon-512.png","description":"Custom websites with an advanced CMS, branding, UX, AI transformation and photography.","founder":{"@type":"Person","name":"Burke Bryant"},"knowsAbout":["Web design","Web development","Content management systems","UX design","Branding","AI transformation","Photography"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI transformation"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Branding"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"UX"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Custom web applications and development"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Photography"}}]}},{"@context":"https://schema.org","@type":"WebSite","name":"Bryant Creative","url":"https://creative.burkebryant.com/","publisher":{"@id":"https://creative.burkebryant.com/#business"}}]</script>
 </head>
 <body>
@@ -112,21 +112,30 @@
     </div>
   </section>
 
-  <!-- the work. Websites: each site is a card that slides up over the last one and pins; while it is
-       pinned the browser frame settles from a 3D tilt to flat and the site scrolls inside it, with a
-       phone beside it. Screenshots live in assets/work/ (no links to the live sites yet, per Burke).
+  <!-- the work. Websites: a deck that shows one site at a time in a browser frame with a phone beside it,
+       with a numbered index above to jump to any site. To add a site, copy an <article class="show"> block;
+       the index and numbers update themselves. Screenshots live in assets/work/ (no links to the live sites yet, per Burke).
        Photography: a black and white grid that blooms to color on hover (or as each photo crosses the middle of a touch screen) and opens full screen in color. Photos live in assets/work/photo-*.jpg. -->
   <section class="work" id="work" aria-labelledby="work-h">
     <div class="wrap w-intro">
       <h2 class="loud w-h rv" id="work-h">The <span class="q">work.</span></h2>
       <h3 class="loud w-sub rv"><span class="q">01 /</span> Websites</h3>
     </div>
+    <div class="deck">
+      <div class="wrap deck-bar">
+        <ol class="deck-index" role="list" aria-label="Websites"></ol>
+        <div class="deck-ctl">
+          <button class="deck-prev" type="button" aria-label="Previous website">&larr;</button>
+          <span class="deck-count" aria-live="polite"></span>
+          <button class="deck-next" type="button" aria-label="Next website">&rarr;</button>
+        </div>
+      </div>
     <div class="shows">
-      <article class="show" style="--z:1" aria-label="HARP Rescue">
+      <article class="show" aria-label="HARP Rescue">
         <div class="show-stage">
           <div class="show-num" aria-hidden="true" data-n="01"></div>
           <div class="show-copy">
-            <p class="show-tag"><span>01 / 03</span> High-risk extraction &amp; disaster relief</p>
+            <p class="show-tag">High-risk extraction &amp; disaster relief</p>
             <h4 class="show-name">HARP Rescue</h4>
           </div>
           <div class="rig">
@@ -138,12 +147,11 @@
           </div>
         </div>
       </article>
-      <div class="show-run" aria-hidden="true"></div>
-      <article class="show" style="--z:2" aria-label="Author Burke Bryant">
+      <article class="show" aria-label="Author Burke Bryant">
         <div class="show-stage">
           <div class="show-num" aria-hidden="true" data-n="02"></div>
           <div class="show-copy">
-            <p class="show-tag"><span>02 / 03</span> Author website</p>
+            <p class="show-tag">Author website</p>
             <h4 class="show-name">Author Burke Bryant</h4>
           </div>
           <div class="rig">
@@ -155,12 +163,11 @@
           </div>
         </div>
       </article>
-      <div class="show-run" aria-hidden="true"></div>
-      <article class="show" style="--z:3" aria-label="Kingsley Kennels">
+      <article class="show" aria-label="Kingsley Kennels">
         <div class="show-stage">
           <div class="show-num" aria-hidden="true" data-n="03"></div>
           <div class="show-copy">
-            <p class="show-tag"><span>03 / 03</span> American Alsatian breeder, Oregon</p>
+            <p class="show-tag">American Alsatian breeder, Oregon</p>
             <h4 class="show-name">Kingsley Kennels</h4>
           </div>
           <div class="rig">
@@ -172,7 +179,23 @@
           </div>
         </div>
       </article>
-      <div class="show-run" aria-hidden="true"></div>
+      <article class="show" aria-label="Folktale Ranch">
+        <div class="show-stage">
+          <div class="show-num" aria-hidden="true" data-n="04"></div>
+          <div class="show-copy">
+            <p class="show-tag">Farm classes &amp; seminars, Sierra Foothills</p>
+            <h4 class="show-name">Folktale Ranch</h4>
+          </div>
+          <div class="rig">
+            <div class="browser">
+              <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url"></span></div>
+              <div class="screen"><img class="page" src="/assets/work/folktale-ranch-desktop.webp" alt="The Folktale Ranch classes website, full page on desktop" width="1280" height="7498" loading="lazy" decoding="async"></div>
+            </div>
+            <div class="phone" aria-hidden="true"><div class="phone-screen"><img class="page" src="/assets/work/folktale-ranch-phone.webp" alt="" width="560" height="4595" loading="lazy" decoding="async"></div></div>
+          </div>
+        </div>
+      </article>
+    </div>
     </div>
 
     <div class="wrap w-part">
@@ -418,46 +441,73 @@
     render();
   }
 
-  /* the work, websites: stacked showcase cards. Each card slides up over the last and pins.
-     e = how far the card has slid in (0 to 1), p = how far through its pinned run (0 to 1),
-     x = how far the next card has covered it (0 to 1) */
-  const shows = $$('.work .show');
-  if (shows.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    $('.work').classList.add('is-live');
-    const clamp = v => Math.max(0, Math.min(1, v));
-    const io2 = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-    const parts = shows.map(el => ({ el, run: el.nextElementSibling, rig: $('.rig', el), num: $('.show-num', el), copy: $('.show-copy', el),
-      page: $('.screen .page', el), screen: $('.screen', el), ppage: $('.phone-screen .page', el), pscreen: $('.phone-screen', el), phone: $('.phone', el) }));
-    let ticking = false;
-    const render = () => {
-      ticking = false;
-      const vh = innerHeight;
-      parts.forEach((c, i) => {
-        const r = c.el.getBoundingClientRect();
-        if (r.top > vh * 1.2) return;
-        const e = clamp(1 - r.top / vh);
-        const rr = c.run.getBoundingClientRect();
-        const p = clamp((vh - rr.top) / rr.height);
-        const next = parts[i + 1];
-        const x = next ? clamp(1 - next.el.getBoundingClientRect().top / vh) : 0;
-        if (x >= 1) return;                                     // fully covered: skip the work
-        const k = 1 - io2(e);
-        c.rig.style.transform = `translateY(${(k * 18).toFixed(2)}vh) rotateX(${(k * 34).toFixed(2)}deg) rotateZ(${(-k * 6).toFixed(2)}deg) scale(${(0.84 + 0.16 * io2(e)).toFixed(4)})`;
-        c.num.style.transform = `translateY(${(k * 30 - p * 8).toFixed(2)}vh)`;
-        c.copy.style.transform = `translateY(${(k * 10).toFixed(2)}vh)`;
-        c.copy.style.opacity = clamp(e * 1.6 - 0.4).toFixed(3);
-        const t = io2(clamp((p - 0.04) / 0.92));
-        if (c.page.complete) c.page.style.transform = `translateY(${(-Math.max(0, c.page.offsetHeight - c.screen.clientHeight) * t).toFixed(1)}px)`;
-        if (c.ppage.complete) c.ppage.style.transform = `translateY(${(-Math.max(0, c.ppage.offsetHeight - c.pscreen.clientHeight) * t).toFixed(1)}px)`;
-        c.phone.style.translate = `0 ${((0.5 - p) * 70 + k * 40).toFixed(1)}px`;
-        c.el.style.setProperty('--x', x.toFixed(3));
+  /* the work, websites: a deck. One site is on stage at a time; the numbered index above it
+     jumps straight to any site, and arrows, arrow keys and a swipe step through them. The index
+     and the numbers are built from the cards, so adding a site is just adding an <article class="show">.
+     The active site's page pans slowly inside the browser and phone frames (pauses on hover). */
+  const deck = $('.work .deck'), shows = $$('.work .show');
+  if (deck && shows.length) {
+    deck.classList.add('is-deck');
+    const index = $('.deck-index', deck), count = $('.deck-count', deck);
+    const pad = n => String(n).padStart(2, '0');
+    let at = -1;
+    const fit = el => {
+      [['.screen', '.screen .page'], ['.phone-screen', '.phone-screen .page']].forEach(([f, pg]) => {
+        const frame = $(f, el), page = $(pg, el);
+        if (!frame || !page) return;
+        const d = Math.max(0, page.offsetHeight - frame.clientHeight);
+        page.style.setProperty('--d', `-${d}px`);
+        page.style.setProperty('--t', `${Math.max(8, d / 90).toFixed(1)}s`);
       });
     };
-    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(render); } };
-    addEventListener('scroll', onScroll, { passive: true });
-    addEventListener('resize', onScroll, { passive: true });
-    $$('.work .page').forEach(img => img.addEventListener('load', onScroll));
-    render();
+    const btns = shows.map((el, i) => {
+      $('.show-num', el).dataset.n = pad(i + 1);
+      const li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      const n = document.createElement('span');
+      n.textContent = pad(i + 1);
+      b.append(n, ' ' + el.getAttribute('aria-label'));
+      b.addEventListener('click', () => go(i));
+      li.append(b); index.append(li);
+      return b;
+    });
+    const go = (i, first) => {
+      i = (i + shows.length) % shows.length;
+      if (i === at) return;
+      const back = i < at;
+      shows.forEach((el, k) => {
+        el.classList.toggle('is-on', k === i);
+        el.classList.toggle('from-left', k === i && back);
+        el.inert = k !== i;
+      });
+      btns.forEach((b, k) => b.setAttribute('aria-current', k === i ? 'true' : 'false'));
+      if (!first) {
+        const b = btns[i], r = index.getBoundingClientRect(), br = b.getBoundingClientRect();
+        index.scrollBy({ left: br.left - r.left - (r.width - br.width) / 2, behavior: 'smooth' });
+      }
+      count.textContent = `${pad(i + 1)} / ${pad(shows.length)}`;
+      $$('.page', shows[i]).forEach(img => { img.loading = 'eager'; });
+      fit(shows[i]);
+      at = i;
+    };
+    $('.deck-prev', deck).addEventListener('click', () => go(at - 1));
+    $('.deck-next', deck).addEventListener('click', () => go(at + 1));
+    deck.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1); }
+    });
+    const stage = $('.shows', deck);
+    let sx = null, sy = 0;
+    stage.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    stage.addEventListener('touchend', e => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(at + (dx < 0 ? 1 : -1));
+      sx = null;
+    }, { passive: true });
+    $$('.page', deck).forEach(img => img.addEventListener('load', () => { if (at >= 0) fit(shows[at]); }));
+    addEventListener('resize', () => { if (at >= 0) fit(shows[at]); }, { passive: true });
+    go(0, true);
   }
 
   /* the work, photography: a tile opens full screen; arrows, swipe-free keys and Esc work */
