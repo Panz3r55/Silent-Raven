@@ -166,7 +166,7 @@ a:hover .arrow,button:hover .arrow{transform:translateX(5px)}
 .browser{border:2px solid var(--fg);border-radius:14px;overflow:hidden;background:#0A0A0A;box-shadow:0 50px 80px -40px rgba(0,0,0,.45),0 18px 30px -18px rgba(0,0,0,.25)}
 .bar{display:flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-bottom:2px solid var(--fg);background:#F4F4F4}
 .bar i{width:11px;height:11px;border-radius:50%;border:2px solid var(--fg)}
-.bar .url{flex:1;max-width:380px;margin:0 auto;padding:4px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font:400 12px/1.2 var(--type);text-align:center;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .url{flex:1;max-width:380px;min-height:22px;box-sizing:border-box;margin:0 auto;padding:4px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font:400 12px/1.2 var(--type);text-align:center;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .screen{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0A0A0A}
 .screen .page,.phone-screen .page{display:block;width:100%;height:auto;will-change:transform}
 .phone{position:absolute;right:-2.5%;bottom:-7%;width:19%;padding:7px;border:2px solid var(--fg);border-radius:30px;background:#0A0A0A;box-shadow:0 40px 60px -30px rgba(0,0,0,.5)}
@@ -186,7 +186,7 @@ a:hover .arrow,button:hover .arrow{transform:translateX(5px)}
   .show-name{font-size:clamp(44px,12vw,80px)}
   .phone{width:27%;right:-1%;bottom:-10%;padding:5px;border-radius:20px}
   .phone-screen{border-radius:15px}
-  .bar{height:26px;gap:5px;padding:0 9px}.bar i{width:7px;height:7px}.bar .url{font-size:10px;padding:2px 8px}
+  .bar{height:26px;gap:5px;padding:0 9px}.bar i{width:7px;height:7px}.bar .url{font-size:10px;padding:2px 8px;min-height:16px}
   .browser{border-radius:10px}
 }
 @media (prefers-reduced-motion:reduce){.rig,.show-copy,.show-num{transform:none !important}}
