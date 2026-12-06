@@ -1,5 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://creative.burkebryant.com/</loc><lastmod>2026-12-02</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://creative.burkebryant.com/</loc><lastmod>2026-12-06</lastmod>
+    <image:image><image:loc>https://creative.burkebryant.com/assets/work/burke-bryant-couple-studio-portrait-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://creative.burkebryant.com/assets/work/burke-bryant-suits-patio-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://creative.burkebryant.com/assets/work/burke-bryant-big-wave-riders-driftwood-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://creative.burkebryant.com/assets/work/burke-bryant-macys-polka-dot-dress-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://creative.burkebryant.com/assets/work/burke-bryant-snow-forest-purple-bag-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://creative.burkebryant.com/assets/work/burke-bryant-adventure-wagon-forest-interior-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://creative.burkebryant.com/assets/work/burke-bryant-leather-backpack-window-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://creative.burkebryant.com/assets/work/burke-bryant-purple-umbrella-lake-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://creative.burkebryant.com/assets/work/burke-bryant-macys-summer-lily-white-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://creative.burkebryant.com/assets/work/burke-bryant-big-wave-riders-beach-hut-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://creative.burkebryant.com/assets/work/burke-bryant-roxy-denim-campaign-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://creative.burkebryant.com/assets/work/burke-bryant-rolltop-backpack-sweater-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://creative.burkebryant.com/assets/work/burke-bryant-adventure-wagon-aerial-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://creative.burkebryant.com/assets/work/burke-bryant-adventure-wagon-snow-road-1600.webp</image:loc></image:image>
+  </url>
   <url><loc>https://creative.burkebryant.com/contact/</loc><lastmod>2026-12-02</lastmod></url>
 </urlset>
