@@ -60,7 +60,7 @@ Messages are sent with [Web3Forms](https://web3forms.com) (free, no server neede
 
 ## Footer
 
-Every page ends with the same black footer: a "Let's make something." call to action that links to the contact page, Site links (Home, The work, Contact), an "Elsewhere" column, the copyright (the year updates itself) with a back-to-top link. Social links and direct contact details are placeholders (see the PLACEHOLDER comments in the footer) until Burke picks which to show. The footer markup is repeated in each page's HTML (home, contact, and the unused service pages), so a change needs to be made in each.
+Every page ends with the same black footer: a "Let's make something." call to action that links to the contact page, Site links (Home, The work, Contact), an "Elsewhere" column (Send a message and Instagram, @burkebryant), the copyright (the year updates itself) with a back-to-top link. Instagram is the only social profile; it is also listed as `sameAs` in the structured data. No phone number or address is shown, by choice. The footer markup is repeated in each page's HTML (home, contact, and the unused service pages), so a change needs to be made in each.
 
 ## Speed, browsers and SEO
 
