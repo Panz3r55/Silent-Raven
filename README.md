@@ -1,3 +1,5 @@
+> **Retired (December 2026).** Bryant Creative has merged into https://www.burkebryant.com. `vercel.json` forwards every address on creative.burkebryant.com to the matching place there: photos and the photo-use page keep working at their new addresses. The files below are kept for reference only.
+
 # Bryant Creative website
 
 Site for Bryant Creative, a studio that builds websites, brand identities, photography, SEO and AI solutions for local businesses. AI drafts fast. People make it yours.

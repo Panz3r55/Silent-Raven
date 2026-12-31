@@ -1,22 +1,64 @@
 {
-  "headers": [
+  "redirects": [
     {
-      "source": "/assets/fonts/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
+      "source": "/photo-use",
+      "destination": "https://www.burkebryant.com/photo-use",
+      "permanent": true
     },
     {
-      "source": "/assets/(.*)\\.(webp|jpg|png)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
+      "source": "/photo-use/",
+      "destination": "https://www.burkebryant.com/photo-use",
+      "permanent": true
+    },
+    {
+      "source": "/assets/work/:name(burke-bryant-[a-z-]+)-:size(800|1600).webp",
+      "destination": "https://www.burkebryant.com/bb/img/photos/:name-:size.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/work/:name(burke-bryant-[a-z-]+).jpg",
+      "destination": "https://www.burkebryant.com/bb/img/photos/:name-1600.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/brands/:name.:ext(webp|png)",
+      "destination": "https://www.burkebryant.com/bb/img/brands/:name.webp",
+      "permanent": true
+    },
+    {
+      "source": "/services/photography/:rest*",
+      "destination": "https://www.burkebryant.com/#creators",
+      "permanent": true
+    },
+    {
+      "source": "/services/web-development/:rest*",
+      "destination": "https://www.burkebryant.com/#work",
+      "permanent": true
+    },
+    {
+      "source": "/services/brand-identity/:rest*",
+      "destination": "https://www.burkebryant.com/#work",
+      "permanent": true
+    },
+    {
+      "source": "/services/ai-solutions/:rest*",
+      "destination": "https://www.burkebryant.com/#services",
+      "permanent": true
+    },
+    {
+      "source": "/services/seo/:rest*",
+      "destination": "https://www.burkebryant.com/#services",
+      "permanent": true
+    },
+    {
+      "source": "/contact/:rest*",
+      "destination": "https://www.burkebryant.com/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "destination": "https://www.burkebryant.com/",
+      "permanent": true
     }
   ]
 }
