@@ -33,7 +33,7 @@
     },
     {
       "source": "/services/photography/:rest*",
-      "destination": "https://www.burkebryant.com/#creators",
+      "destination": "https://www.burkebryant.com/photography",
       "permanent": true
     },
     {
